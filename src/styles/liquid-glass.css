@@ -1,0 +1,721 @@
+/* ==========================================================================
+   Poolhouse Coffee — Liquid Glass layer (iOS-style)
+   --------------------------------------------------------------------------
+   Loaded LAST (see main.jsx), so it restyles surfaces and controls without
+   touching the layout in global.css / backgrounds.css. To go back to the
+   previous look, remove the `import './styles/liquid-glass.css'` line.
+
+   The recipe, used everywhere:
+     1. backdrop-filter  blur + saturate + a touch of brightness  (the frost)
+     2. a faint top-left -> bottom-right sheen                    (the curve)
+     3. an inset bright rim on the top/left edge, softer on the
+        bottom/right, plus an inner glow                          (the specular edge)
+     4. a soft, tinted drop shadow                                (the float)
+
+   Palette is unchanged: espresso, cream, paper, amber, sage.
+   ========================================================================== */
+
+:root {
+  --lg-blur: 24px;
+  --lg-sat: 190%;
+  --lg-radius: 26px;
+  --lg-radius-sm: 18px;
+
+  /* Light glass (on cream / paper) */
+  --lg-fill: rgba(255, 255, 255, 0.34);
+  --lg-fill-strong: rgba(255, 255, 255, 0.52);
+  --lg-sheen: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.55) 0%,
+    rgba(255, 255, 255, 0.12) 38%,
+    rgba(255, 255, 255, 0.04) 62%,
+    rgba(255, 255, 255, 0.34) 100%
+  );
+  --lg-rim:
+    inset 1.5px 1.5px 0 -0.5px rgba(255, 255, 255, 0.95),
+    inset -1px -1px 0 -0.5px rgba(255, 255, 255, 0.5),
+    inset 0 0 22px rgba(255, 255, 255, 0.3);
+  --lg-edge: 1px solid rgba(255, 255, 255, 0.55);
+  --lg-drop:
+    0 1px 2px rgba(36, 26, 20, 0.06),
+    0 14px 34px -14px rgba(36, 26, 20, 0.28),
+    0 32px 70px -34px rgba(120, 70, 30, 0.34);
+
+  /* Dark glass (on espresso / photo) */
+  --lg-fill-dark: rgba(255, 253, 249, 0.1);
+  --lg-sheen-dark: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.24) 0%,
+    rgba(255, 255, 255, 0.05) 40%,
+    rgba(255, 255, 255, 0.02) 62%,
+    rgba(255, 255, 255, 0.14) 100%
+  );
+  --lg-rim-dark:
+    inset 1.5px 1.5px 0 -0.5px rgba(255, 255, 255, 0.5),
+    inset -1px -1px 0 -0.5px rgba(255, 255, 255, 0.18),
+    inset 0 0 22px rgba(255, 255, 255, 0.07);
+  --lg-edge-dark: 1px solid rgba(255, 255, 255, 0.2);
+  --lg-drop-dark: 0 18px 44px -18px rgba(0, 0, 0, 0.6);
+
+  /* Amber tinted glass (primary actions) */
+  --lg-amber: linear-gradient(180deg, rgba(218, 140, 78, 0.92), rgba(178, 98, 42, 0.9));
+  --lg-amber-hover: linear-gradient(180deg, rgba(228, 152, 90, 0.96), rgba(190, 108, 50, 0.94));
+  --lg-amber-shadow:
+    inset 1.5px 1.5px 0 -0.5px rgba(255, 255, 255, 0.7),
+    inset -1px -1px 0 -0.5px rgba(255, 255, 255, 0.25),
+    inset 0 -8px 16px -8px rgba(120, 60, 20, 0.45),
+    0 12px 28px -10px rgba(163, 90, 38, 0.65);
+}
+
+/* A vivid backdrop is what makes glass read as glass: give the page a little
+   more colour to refract. The blobs already exist; this lifts them. */
+.atmos i {
+  filter: blur(56px) saturate(1.35);
+}
+
+/* Shared frost -------------------------------------------------------------- */
+.glass,
+.fig,
+.hours-list,
+.hours-note,
+.hours-aside,
+.contact-cell,
+.map-card,
+.order-panel,
+.cart-summary,
+.confirm-block,
+.ref-box,
+.admin-gate-card,
+.admin-stat,
+.admin-summary,
+.order-card,
+.admin-toolbar,
+.admin-top {
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat)) brightness(1.04);
+  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat)) brightness(1.04);
+}
+
+/* --------------------------------------------------------------------------
+   1. Floating pill header
+   -------------------------------------------------------------------------- */
+
+.site-head,
+.site-head.scrolled {
+  padding: 14px 0;
+  background: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  pointer-events: none;
+}
+.site-head .head-inner {
+  pointer-events: auto;
+  width: min(1120px, calc(100% - 28px));
+  max-width: none;
+  padding: 9px 10px 9px 20px;
+  border-radius: 999px;
+  background: var(--lg-sheen-dark), rgba(30, 20, 14, 0.2);
+  border: var(--lg-edge-dark);
+  box-shadow: var(--lg-rim-dark), var(--lg-drop-dark);
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat)) brightness(1.05);
+  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat)) brightness(1.05);
+  transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+.site-head.scrolled .head-inner {
+  background: var(--lg-sheen), rgba(255, 252, 246, 0.5);
+  border: var(--lg-edge);
+  box-shadow: var(--lg-rim), var(--lg-drop);
+}
+.nav {
+  gap: 6px;
+}
+.nav a {
+  padding: 8px 16px;
+  border-radius: 999px;
+  transition: background 0.25s ease, color 0.35s ease, opacity 0.2s ease;
+}
+.nav a::after {
+  display: none;
+}
+.nav a:hover {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.16);
+}
+.site-head.scrolled .nav a:hover {
+  background: rgba(255, 255, 255, 0.6);
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* Header call-to-action: amber glass in both states. */
+.nav-cta,
+.site-head.scrolled .nav-cta {
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  padding: 11px 22px;
+  background: var(--lg-amber);
+  box-shadow: var(--lg-amber-shadow);
+  text-shadow: 0 1px 1px rgba(90, 40, 10, 0.35);
+}
+.nav-cta:hover,
+.site-head.scrolled .nav-cta:hover {
+  background: var(--lg-amber-hover);
+  color: #fff;
+  transform: translateY(-1px);
+}
+.brand-mark {
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.5);
+}
+.site-head.scrolled .brand-mark {
+  background: rgba(255, 255, 255, 0.55);
+}
+.burger {
+  border-radius: 999px;
+  padding: 10px 11px;
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.45);
+}
+.site-head.scrolled .burger {
+  background: rgba(255, 255, 255, 0.55);
+}
+
+/* --------------------------------------------------------------------------
+   2. Buttons
+   -------------------------------------------------------------------------- */
+
+.btn,
+.map-btn,
+.btn-back,
+.order-next,
+.mm-order,
+.mm-staff,
+.foot-staff {
+  border-radius: 999px;
+}
+.btn {
+  padding: 14px 28px;
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  backdrop-filter: blur(16px) saturate(180%);
+}
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+/* Amber tinted glass: main action */
+.btn-order,
+.mm-order {
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: var(--lg-amber);
+  box-shadow: var(--lg-amber-shadow);
+  text-shadow: 0 1px 1px rgba(90, 40, 10, 0.35);
+}
+.btn-order:hover,
+.mm-order:hover {
+  background: var(--lg-amber-hover);
+}
+
+/* Clear glass over the photo */
+.btn-ghost {
+  color: var(--cream);
+  border: var(--lg-edge-dark);
+  background: var(--lg-sheen-dark), rgba(255, 255, 255, 0.1);
+  box-shadow: var(--lg-rim-dark), 0 10px 26px -14px rgba(0, 0, 0, 0.55);
+}
+.btn-ghost:hover {
+  background: var(--lg-sheen-dark), rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.4);
+  color: #fff;
+}
+
+/* Bright glass: light button */
+.btn-primary {
+  color: var(--espresso);
+  border: var(--lg-edge);
+  background: var(--lg-sheen), rgba(255, 253, 249, 0.78);
+  box-shadow: var(--lg-rim), var(--lg-drop);
+}
+.btn-primary:hover {
+  background: var(--lg-sheen), rgba(255, 255, 255, 0.92);
+}
+
+.map-btn {
+  border: var(--lg-edge-dark);
+  background: var(--lg-sheen-dark), rgba(255, 255, 255, 0.14);
+  box-shadow: var(--lg-rim-dark);
+  -webkit-backdrop-filter: blur(14px) saturate(170%);
+  backdrop-filter: blur(14px) saturate(170%);
+}
+.map-btn:hover {
+  background: var(--lg-sheen-dark), rgba(255, 255, 255, 0.24);
+}
+
+.mm-staff,
+.foot-staff {
+  background: var(--lg-sheen-dark), rgba(255, 255, 255, 0.08);
+  border: var(--lg-edge-dark);
+  box-shadow: var(--lg-rim-dark);
+  -webkit-backdrop-filter: blur(14px) saturate(170%);
+  backdrop-filter: blur(14px) saturate(170%);
+}
+
+/* Floating order button */
+.order-fab {
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  background: var(--lg-amber);
+  box-shadow: var(--lg-amber-shadow), 0 20px 40px -16px rgba(36, 26, 20, 0.55);
+  text-shadow: 0 1px 1px rgba(90, 40, 10, 0.35);
+}
+.order-fab:hover {
+  background: var(--lg-amber-hover);
+}
+
+/* --------------------------------------------------------------------------
+   3. Page sections: cards, chips, rows
+   -------------------------------------------------------------------------- */
+
+.hero-badge {
+  background: var(--lg-sheen-dark), rgba(255, 255, 255, 0.1);
+  border: var(--lg-edge-dark);
+  box-shadow: var(--lg-rim-dark), 0 14px 34px -18px rgba(0, 0, 0, 0.6);
+  -webkit-backdrop-filter: blur(18px) saturate(185%);
+  backdrop-filter: blur(18px) saturate(185%);
+}
+
+/* Light glass cards */
+.glass,
+.fig,
+.hours-list,
+.hours-note,
+.hours-aside,
+.contact-cell,
+.map-card {
+  background: var(--lg-sheen), var(--lg-fill);
+  border: var(--lg-edge);
+  box-shadow: var(--lg-rim), var(--lg-drop);
+}
+.fig {
+  border-radius: var(--lg-radius-sm);
+}
+.hours-list,
+.hours-aside,
+.contact-cell,
+.map-card {
+  border-radius: var(--lg-radius);
+}
+.hours-note {
+  border-radius: var(--lg-radius-sm);
+  border-left: 3px solid var(--amber);
+}
+.hours-aside {
+  background: var(--lg-sheen), var(--lg-fill-strong);
+}
+.hours-row.today {
+  background: var(--lg-sheen), rgba(255, 255, 255, 0.5);
+  box-shadow: var(--lg-rim);
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+}
+.contact-cell:hover {
+  background: var(--lg-sheen), var(--lg-fill-strong);
+  transform: translateY(-3px);
+}
+
+/* Dark glass cards (service cards on the espresso band) */
+.menu-grid .menu-card,
+.menu-grid .menu-card:nth-child(2n),
+.menu-grid .menu-card:nth-child(3n),
+.glass-dark {
+  border-radius: var(--lg-radius);
+  background: var(--lg-sheen-dark), var(--lg-fill-dark);
+  border: var(--lg-edge-dark);
+  box-shadow: var(--lg-rim-dark), var(--lg-drop-dark);
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat)) brightness(1.06);
+  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat)) brightness(1.06);
+}
+.menu-grid .menu-card:hover {
+  background: var(--lg-sheen-dark), rgba(255, 253, 249, 0.16);
+  border-color: rgba(255, 255, 255, 0.34);
+  transform: translateY(-3px);
+}
+
+.map-body {
+  border-radius: var(--lg-radius-sm);
+  background: var(--lg-sheen-dark), rgba(24, 16, 11, 0.5);
+  border: var(--lg-edge-dark);
+  box-shadow: var(--lg-rim-dark);
+}
+.rating-card {
+  border-radius: var(--lg-radius);
+  background: var(--lg-sheen-dark), rgba(36, 26, 20, 0.78);
+  border: var(--lg-edge-dark);
+  box-shadow: var(--lg-rim-dark), 0 26px 54px -26px rgba(36, 26, 20, 0.7);
+}
+
+/* Photos get the same specular edge so they sit in the glass language. */
+.shot-main,
+.shot-inset {
+  border-radius: var(--lg-radius);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.4), var(--lg-drop);
+}
+.shot-inset {
+  border: 4px solid rgba(255, 255, 255, 0.55);
+  border-radius: calc(var(--lg-radius) - 6px);
+}
+.tag {
+  border-radius: 999px;
+  background: var(--lg-sheen), rgba(255, 255, 255, 0.5);
+  border: var(--lg-edge);
+  box-shadow: var(--lg-rim);
+}
+
+/* --------------------------------------------------------------------------
+   4. Mobile menu
+   -------------------------------------------------------------------------- */
+
+.mobile-menu {
+  background:
+    radial-gradient(60% 45% at 20% 18%, rgba(194, 115, 58, 0.5), transparent 70%),
+    radial-gradient(55% 45% at 85% 82%, rgba(111, 125, 99, 0.4), transparent 70%),
+    rgba(30, 20, 14, 0.78);
+  -webkit-backdrop-filter: blur(30px) saturate(170%);
+  backdrop-filter: blur(30px) saturate(170%);
+}
+.mobile-menu a:not(.mm-staff) {
+  border-radius: 999px;
+}
+.mobile-menu a:not(.mm-staff):hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+.mobile-menu .close {
+  border-radius: 999px;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  background: var(--lg-sheen-dark), rgba(255, 255, 255, 0.1);
+  border: var(--lg-edge-dark);
+  box-shadow: var(--lg-rim-dark);
+}
+
+/* --------------------------------------------------------------------------
+   5. Order flow
+   -------------------------------------------------------------------------- */
+
+.order-overlay {
+  background:
+    radial-gradient(60% 50% at 25% 20%, rgba(194, 115, 58, 0.28), transparent 70%),
+    rgba(24, 16, 11, 0.5);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  backdrop-filter: blur(16px) saturate(150%);
+}
+.order-panel {
+  border-radius: 32px;
+  background: var(--lg-sheen), rgba(255, 252, 246, 0.8);
+  border: var(--lg-edge);
+  box-shadow: var(--lg-rim), 0 44px 100px -34px rgba(0, 0, 0, 0.7);
+  -webkit-backdrop-filter: blur(34px) saturate(190%) brightness(1.04);
+  backdrop-filter: blur(34px) saturate(190%) brightness(1.04);
+  overflow: hidden;
+}
+.order-head,
+.order-steps,
+.order-tabs {
+  border-color: rgba(255, 255, 255, 0.5);
+}
+.order-cart-col {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.34), rgba(239, 229, 213, 0.34));
+  border-left-color: rgba(255, 255, 255, 0.55);
+}
+.order-close,
+.mi-add {
+  background: var(--lg-sheen), rgba(255, 255, 255, 0.5);
+  border: var(--lg-edge);
+  box-shadow: var(--lg-rim), 0 6px 14px -8px rgba(36, 26, 20, 0.35);
+}
+.mi-add:hover,
+.order-close:hover {
+  background: var(--lg-amber);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.4);
+  box-shadow: var(--lg-amber-shadow);
+}
+.menu-item {
+  border-bottom-color: rgba(255, 255, 255, 0.55);
+}
+
+/* Category chips */
+.order-tab {
+  background: var(--lg-sheen), rgba(255, 255, 255, 0.42);
+  border: var(--lg-edge);
+  box-shadow: var(--lg-rim);
+}
+.order-tab:hover {
+  background: var(--lg-sheen), rgba(255, 255, 255, 0.7);
+}
+.order-tab[aria-selected='true'] {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.3);
+  background: linear-gradient(180deg, rgba(70, 52, 40, 0.92), rgba(36, 26, 20, 0.95));
+  box-shadow:
+    inset 1.5px 1.5px 0 -0.5px rgba(255, 255, 255, 0.35),
+    0 8px 18px -8px rgba(36, 26, 20, 0.7);
+}
+
+/* Cart */
+.cart-line {
+  border-bottom-color: rgba(255, 255, 255, 0.55);
+}
+.qty {
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--lg-sheen), rgba(255, 255, 255, 0.5);
+  border: var(--lg-edge);
+  box-shadow: var(--lg-rim);
+}
+.qty button:hover {
+  background: rgba(255, 255, 255, 0.7);
+}
+.cart-summary {
+  background: transparent;
+  border-top: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* Primary action */
+.order-next {
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: var(--lg-amber);
+  box-shadow: var(--lg-amber-shadow);
+  text-shadow: 0 1px 1px rgba(90, 40, 10, 0.35);
+  padding: 16px 20px;
+}
+.order-next:hover:not(:disabled) {
+  background: var(--lg-amber-hover);
+}
+.order-next:disabled {
+  background: var(--lg-sheen), rgba(255, 255, 255, 0.42);
+  color: rgba(36, 26, 20, 0.5);
+  border-color: rgba(255, 255, 255, 0.6);
+  box-shadow: var(--lg-rim);
+  text-shadow: none;
+  opacity: 1;
+}
+.btn-back {
+  background: var(--lg-sheen), rgba(255, 255, 255, 0.45);
+  border: var(--lg-edge);
+  box-shadow: var(--lg-rim);
+  padding: 13px 24px;
+}
+.btn-back:hover {
+  background: var(--lg-sheen), rgba(255, 255, 255, 0.75);
+}
+
+/* Form fields: inset glass wells */
+.field input,
+.field select,
+.field textarea {
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow:
+    inset 0 2px 5px rgba(36, 26, 20, 0.08),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.7);
+  -webkit-backdrop-filter: blur(10px) saturate(160%);
+  backdrop-filter: blur(10px) saturate(160%);
+  padding: 13px 16px;
+}
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  background: rgba(255, 255, 255, 0.72);
+  border-color: rgba(194, 115, 58, 0.7);
+  box-shadow:
+    inset 0 2px 5px rgba(36, 26, 20, 0.05),
+    0 0 0 4px rgba(194, 115, 58, 0.2);
+}
+.field input:disabled,
+.field select:disabled,
+.field textarea:disabled {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+/* Confirmation */
+.confirm-block,
+.ref-box {
+  border-radius: var(--lg-radius-sm);
+  background: var(--lg-sheen), rgba(255, 255, 255, 0.4);
+  border: var(--lg-edge);
+  box-shadow: var(--lg-rim);
+}
+.confirm-mark {
+  background: var(--lg-amber);
+  box-shadow: var(--lg-amber-shadow);
+}
+.confirm-notice,
+.submit-error {
+  border-radius: var(--lg-radius-sm);
+}
+
+/* --------------------------------------------------------------------------
+   6. Footer
+   -------------------------------------------------------------------------- */
+
+.foot-bottom {
+  border-top-color: rgba(255, 255, 255, 0.16);
+}
+
+/* --------------------------------------------------------------------------
+   7. Staff dashboard (#/admin)
+   -------------------------------------------------------------------------- */
+
+.admin-shell {
+  background:
+    radial-gradient(55% 40% at 12% 8%, rgba(194, 115, 58, 0.3), transparent 70%),
+    radial-gradient(50% 40% at 90% 90%, rgba(111, 125, 99, 0.3), transparent 70%),
+    var(--cream);
+}
+.admin-gate-card,
+.admin-stat,
+.admin-summary,
+.order-card,
+.admin-toolbar {
+  border-radius: var(--lg-radius);
+  background: var(--lg-sheen), rgba(255, 255, 255, 0.4);
+  border: var(--lg-edge);
+  box-shadow: var(--lg-rim), var(--lg-drop);
+}
+.admin-top {
+  padding: 18px 24px;
+  border-radius: var(--lg-radius);
+  border-bottom: var(--lg-edge);
+  background: var(--lg-sheen), var(--lg-fill);
+  border: var(--lg-edge);
+  box-shadow: var(--lg-rim), var(--lg-drop);
+}
+.admin-input,
+.admin-search,
+.admin-field input {
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: inset 0 2px 5px rgba(36, 26, 20, 0.08);
+}
+.admin-btn {
+  border-radius: 999px;
+  background: var(--lg-sheen), rgba(255, 255, 255, 0.5);
+  border: var(--lg-edge);
+  box-shadow: var(--lg-rim);
+}
+.admin-btn:hover:not(:disabled) {
+  background: var(--lg-sheen), rgba(255, 255, 255, 0.8);
+}
+.admin-btn-primary {
+  color: #fff;
+  background: var(--lg-amber);
+  border-color: rgba(255, 255, 255, 0.3);
+  box-shadow: var(--lg-amber-shadow);
+}
+.admin-btn-primary:hover:not(:disabled) {
+  background: var(--lg-amber-hover);
+}
+.admin-range,
+.admin-filters {
+  border-radius: 999px;
+}
+.admin-range-btn,
+.admin-filters button {
+  border-radius: 999px;
+}
+
+/* --------------------------------------------------------------------------
+   8. Mobile: lighter blur radius keeps phone GPUs smooth
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 720px) {
+  :root {
+    --lg-blur: 18px;
+    --lg-radius: 22px;
+  }
+  .site-head,
+  .site-head.scrolled {
+    padding: 10px 0;
+  }
+  .site-head .head-inner {
+    padding: 8px 10px 8px 16px;
+  }
+  .order-panel {
+    border-radius: 26px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   9. Fallbacks
+   -------------------------------------------------------------------------- */
+
+/* No backdrop-filter support: keep text on near-opaque surfaces. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .site-head .head-inner {
+    background: rgba(36, 26, 20, 0.82);
+  }
+  .site-head.scrolled .head-inner {
+    background: rgba(255, 252, 246, 0.97);
+  }
+  .glass,
+  .fig,
+  .hours-list,
+  .hours-note,
+  .hours-aside,
+  .contact-cell,
+  .map-card,
+  .order-panel,
+  .admin-gate-card,
+  .admin-stat,
+  .admin-summary,
+  .order-card,
+  .admin-toolbar {
+    background: rgba(255, 253, 249, 0.96);
+  }
+  .menu-grid .menu-card {
+    background: rgba(58, 43, 33, 0.94);
+  }
+  .mobile-menu {
+    background: var(--espresso);
+  }
+}
+
+/* People who ask for less transparency (iOS "Reduce Transparency" maps here
+   on supporting browsers) get solid surfaces. */
+@media (prefers-reduced-transparency: reduce) {
+  .site-head .head-inner,
+  .glass,
+  .fig,
+  .hours-list,
+  .hours-note,
+  .hours-aside,
+  .contact-cell,
+  .map-card,
+  .order-panel,
+  .menu-grid .menu-card,
+  .admin-stat,
+  .admin-summary,
+  .order-card {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .site-head.scrolled .head-inner,
+  .hours-list,
+  .hours-note,
+  .hours-aside,
+  .contact-cell,
+  .fig,
+  .order-panel {
+    background: rgba(255, 253, 249, 0.97);
+  }
+}
