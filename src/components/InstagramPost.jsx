@@ -35,6 +35,7 @@ export default function InstagramPost({ post, load }) {
     }
     const watcher = new MutationObserver(check)
     watcher.observe(slot, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] })
+    check()
 
     const fail = () => setState((now) => (now === 'ready' ? now : 'failed'))
     const timer = setTimeout(fail, GIVE_UP_MS)

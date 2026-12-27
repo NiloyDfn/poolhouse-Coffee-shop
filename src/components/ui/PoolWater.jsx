@@ -1,6 +1,9 @@
 import { useEffect, useRef } from 'react'
 
 const RIPPLES = 6
+// Below about 25 frames a second the water is drawn at a lower resolution.
+const SLOW_FRAME_MS = 40
+const FRAMES_PER_CHECK = 40
 
 const VERTEX = `
 attribute vec2 aPos;
@@ -149,7 +152,8 @@ function paintSign(canvas, sign, box, scale) {
  *   still     draw a single calm frame, for people who prefer less motion.
  *
  * Without WebGL the canvas stays empty and the CSS background and the normal
- * text show instead. It stops drawing whenever it is off screen.
+ * text show instead. It stops drawing whenever it is off screen, and draws at a
+ * lower resolution on a device that cannot keep up.
  */
 export default function PoolWater({ signRef, floatRef, depthRef, still = false }) {
   const canvasRef = useRef(null)
@@ -186,6 +190,9 @@ export default function PoolWater({ signRef, floatRef, depthRef, still = false }
     let frame = 0
     let visible = false
     let gone = false
+    let quality = 1
+    let counted = 0
+    let countFrom = 0
     const born = performance.now()
     // Start partway through the swell so a still frame is not perfectly flat.
     const clock = (now = performance.now()) => 7 + (now - born) / 1000
@@ -212,14 +219,25 @@ export default function PoolWater({ signRef, floatRef, depthRef, still = false }
 
     const loop = (now) => {
       draw(now)
+      if (!counted) countFrom = now
+      if (counted === FRAMES_PER_CHECK) {
+        if ((now - countFrom) / counted > SLOW_FRAME_MS && quality > 0.5) {
+          quality *= 0.75
+          layout()
+        }
+        counted = 0
+      } else {
+        counted += 1
+      }
       frame = visible ? requestAnimationFrame(loop) : 0
+      if (!visible) counted = 0
     }
 
     const layout = () => {
       if (gone) return
       const box = host.getBoundingClientRect()
       const area = box.width * box.height
-      const scale = Math.min(window.devicePixelRatio || 1, area > 600000 ? 1.5 : 2)
+      const scale = Math.min(window.devicePixelRatio || 1, area > 600000 ? 1.5 : 2) * quality
       size = { w: box.width, h: box.height }
       canvas.width = Math.round(size.w * scale)
       canvas.height = Math.round(size.h * scale)
