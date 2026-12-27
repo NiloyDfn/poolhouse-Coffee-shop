@@ -20,11 +20,11 @@ export function Star({ filled = true, ...rest }) {
   )
 }
 
-export function Stars({ count = 5, dimLast = false, label }) {
+export function Stars({ count = 5, label }) {
   return (
     <span className="stars" aria-label={label} role={label ? 'img' : undefined}>
       {Array.from({ length: count }).map((_, i) => (
-        <Star key={i} opacity={dimLast && i === count - 1 ? 0.38 : 1} />
+        <Star key={i} />
       ))}
     </span>
   )
@@ -82,11 +82,52 @@ export function CheckCircle(props) {
   )
 }
 
-export function Globe(props) {
+export function Mail(props) {
   return (
     <svg {...base} {...props}>
-      <circle cx="12" cy="12" r="9" />
-      <path d="M3 12h18M12 3a15 15 0 010 18 15 15 0 010-18z" />
+      <rect x="3" y="5" width="18" height="14" rx="2.5" />
+      <path d="M4 7.5l8 6 8-6" />
+    </svg>
+  )
+}
+
+export function Tram(props) {
+  return (
+    <svg {...base} {...props}>
+      <rect x="5" y="6" width="14" height="12" rx="3" />
+      <path d="M5 12h14M9 3h6M12 3v3M8 21l1.5-3M16 21l-1.5-3" />
+    </svg>
+  )
+}
+
+export function Stairs(props) {
+  return (
+    <svg {...base} {...props}>
+      <path d="M3 20h5v-5h5v-5h5V5h3" />
+    </svg>
+  )
+}
+
+export function Chevron({ back = false, ...rest }) {
+  return (
+    <svg {...base} strokeWidth={2.2} {...rest}>
+      <path d={back ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7'} />
+    </svg>
+  )
+}
+
+export function Play(props) {
+  return (
+    <svg {...base} strokeWidth={2} {...props}>
+      <path d="M8 5.5v13l10-6.5z" />
+    </svg>
+  )
+}
+
+export function Pause(props) {
+  return (
+    <svg {...base} strokeWidth={2.4} {...props}>
+      <path d="M8.5 6v12M15.5 6v12" />
     </svg>
   )
 }
@@ -150,7 +191,9 @@ const MAP = {
   clock: Clock,
   check: CheckCircle,
   phone: Phone,
-  globe: Globe,
+  mail: Mail,
+  tram: Tram,
+  stairs: Stairs,
   instagram: Instagram,
   facebook: Facebook,
   lock: Lock,

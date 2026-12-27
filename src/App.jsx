@@ -1,11 +1,14 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 
 import Header from './components/Header.jsx'
 import MobileMenu from './components/MobileMenu.jsx'
+import DemoBar from './components/DemoBar.jsx'
 import Hero from './components/Hero.jsx'
+import PhotoStrip from './components/PhotoStrip.jsx'
+import GalleryPage from './components/GalleryPage.jsx'
 import About from './components/About.jsx'
 import Services from './components/Services.jsx'
 import OpeningHours from './components/OpeningHours.jsx'
@@ -17,10 +20,11 @@ import OrderModal from './components/order/OrderModal.jsx'
 
 import { useCart } from './lib/useCart.js'
 import { useReducedMotion } from './lib/useMotion.js'
+import { scrollToId } from './lib/utils.js'
 
 gsap.registerPlugin(ScrollTrigger, useGSAP)
 
-export default function App() {
+export default function App({ page = 'home' }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const [orderOpen, setOrderOpen] = useState(false)
   const cart = useCart()
@@ -43,6 +47,16 @@ export default function App() {
     }
   }, [])
 
+  // A new page starts at the top, unless the address names a section on it.
+  const shown = useRef(null)
+  useEffect(() => {
+    const first = shown.current === null
+    shown.current = page
+    const { hash } = window.location
+    if (page === 'home' && /^#[a-z]/i.test(hash)) scrollToId(hash, { reduced: true })
+    else if (!first) window.scrollTo({ top: 0, behavior: 'instant' })
+  }, [page])
+
   const openOrder = useCallback(() => {
     setMenuOpen(false)
     setOrderOpen(true)
@@ -56,6 +70,8 @@ export default function App() {
         Skip to content
       </a>
 
+      <DemoBar />
+
       <Header
         onOrder={openOrder}
         onOpenMenu={() => setMenuOpen(true)}
@@ -65,12 +81,19 @@ export default function App() {
       <MobileMenu open={menuOpen} onClose={() => setMenuOpen(false)} onOrder={openOrder} />
 
       <main id="main">
-        <Hero onOrder={openOrder} />
-        <About />
-        <Services />
-        <OpeningHours />
-        <Location />
-        <Contact />
+        {page === 'gallery' ? (
+          <GalleryPage onOrder={openOrder} />
+        ) : (
+          <>
+            <Hero onOrder={openOrder} />
+            <PhotoStrip />
+            <About />
+            <Services />
+            <OpeningHours />
+            <Location />
+            <Contact />
+          </>
+        )}
       </main>
 
       <Footer />

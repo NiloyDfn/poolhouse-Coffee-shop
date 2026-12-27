@@ -12,7 +12,7 @@
         bottom/right, plus an inner glow                          (the specular edge)
      4. a soft, tinted drop shadow                                (the float)
 
-   Palette is unchanged: espresso, cream, paper, amber, sage.
+   Palette: see global.css.
    ========================================================================== */
 
 :root {
@@ -21,7 +21,7 @@
   --lg-radius: 26px;
   --lg-radius-sm: 18px;
 
-  /* Light glass (on cream / paper) */
+  /* Light glass (on light sections) */
   --lg-fill: rgba(255, 255, 255, 0.34);
   --lg-fill-strong: rgba(255, 255, 255, 0.52);
   --lg-sheen: linear-gradient(
@@ -37,12 +37,12 @@
     inset 0 0 22px rgba(255, 255, 255, 0.3);
   --lg-edge: 1px solid rgba(255, 255, 255, 0.55);
   --lg-drop:
-    0 1px 2px rgba(36, 26, 20, 0.06),
-    0 14px 34px -14px rgba(36, 26, 20, 0.28),
-    0 32px 70px -34px rgba(120, 70, 30, 0.34);
+    0 1px 2px rgba(16, 32, 43, 0.06),
+    0 14px 34px -14px rgba(16, 32, 43, 0.28),
+    0 32px 70px -34px rgba(24, 92, 130, 0.34);
 
-  /* Dark glass (on espresso / photo) */
-  --lg-fill-dark: rgba(255, 253, 249, 0.1);
+  /* Dark glass (on dark sections) */
+  --lg-fill-dark: rgba(251, 253, 254, 0.1);
   --lg-sheen-dark: linear-gradient(
     145deg,
     rgba(255, 255, 255, 0.24) 0%,
@@ -57,14 +57,14 @@
   --lg-edge-dark: 1px solid rgba(255, 255, 255, 0.2);
   --lg-drop-dark: 0 18px 44px -18px rgba(0, 0, 0, 0.6);
 
-  /* Amber tinted glass (primary actions) */
-  --lg-amber: linear-gradient(180deg, rgba(218, 140, 78, 0.92), rgba(178, 98, 42, 0.9));
-  --lg-amber-hover: linear-gradient(180deg, rgba(228, 152, 90, 0.96), rgba(190, 108, 50, 0.94));
-  --lg-amber-shadow:
+  /* Brick tinted glass (primary actions) */
+  --lg-brick: linear-gradient(180deg, rgba(196, 80, 56, 0.92), rgba(160, 54, 35, 0.9));
+  --lg-brick-hover: linear-gradient(180deg, rgba(208, 92, 68, 0.96), rgba(172, 62, 41, 0.94));
+  --lg-brick-shadow:
     inset 1.5px 1.5px 0 -0.5px rgba(255, 255, 255, 0.7),
     inset -1px -1px 0 -0.5px rgba(255, 255, 255, 0.25),
-    inset 0 -8px 16px -8px rgba(120, 60, 20, 0.45),
-    0 12px 28px -10px rgba(163, 90, 38, 0.65);
+    inset 0 -8px 16px -8px rgba(96, 28, 16, 0.45),
+    0 12px 28px -10px rgba(150, 52, 34, 0.65);
 }
 
 /* A vivid backdrop is what makes glass read as glass: give the page a little
@@ -114,7 +114,7 @@
   max-width: none;
   padding: 9px 10px 9px 20px;
   border-radius: 999px;
-  background: var(--lg-sheen-dark), rgba(30, 20, 14, 0.2);
+  background: var(--lg-sheen-dark), rgba(8, 30, 44, 0.2);
   border: var(--lg-edge-dark);
   box-shadow: var(--lg-rim-dark), var(--lg-drop-dark);
   -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat)) brightness(1.05);
@@ -122,7 +122,7 @@
   transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
 }
 .site-head.scrolled .head-inner {
-  background: var(--lg-sheen), rgba(255, 252, 246, 0.5);
+  background: var(--lg-sheen), rgba(250, 253, 255, 0.5);
   border: var(--lg-edge);
   box-shadow: var(--lg-rim), var(--lg-drop);
 }
@@ -146,20 +146,20 @@
   box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.9);
 }
 
-/* Header call-to-action: amber glass in both states. */
+/* Header call-to-action: brick glass in both states. */
 .nav-cta,
 .site-head.scrolled .nav-cta {
   color: #fff;
   border: 1px solid rgba(255, 255, 255, 0.35);
   border-radius: 999px;
   padding: 11px 22px;
-  background: var(--lg-amber);
-  box-shadow: var(--lg-amber-shadow);
-  text-shadow: 0 1px 1px rgba(90, 40, 10, 0.35);
+  background: var(--lg-brick);
+  box-shadow: var(--lg-brick-shadow);
+  text-shadow: 0 1px 1px rgba(92, 28, 16, 0.35);
 }
 .nav-cta:hover,
 .site-head.scrolled .nav-cta:hover {
-  background: var(--lg-amber-hover);
+  background: var(--lg-brick-hover);
   color: #fff;
   transform: translateY(-1px);
 }
@@ -202,23 +202,23 @@
   transform: translateY(-2px);
 }
 
-/* Amber tinted glass: main action */
+/* Brick tinted glass: main action */
 .btn-order,
 .mm-order {
   color: #fff;
   border: 1px solid rgba(255, 255, 255, 0.35);
-  background: var(--lg-amber);
-  box-shadow: var(--lg-amber-shadow);
-  text-shadow: 0 1px 1px rgba(90, 40, 10, 0.35);
+  background: var(--lg-brick);
+  box-shadow: var(--lg-brick-shadow);
+  text-shadow: 0 1px 1px rgba(92, 28, 16, 0.35);
 }
 .btn-order:hover,
 .mm-order:hover {
-  background: var(--lg-amber-hover);
+  background: var(--lg-brick-hover);
 }
 
 /* Clear glass over the photo */
 .btn-ghost {
-  color: var(--cream);
+  color: var(--milk);
   border: var(--lg-edge-dark);
   background: var(--lg-sheen-dark), rgba(255, 255, 255, 0.1);
   box-shadow: var(--lg-rim-dark), 0 10px 26px -14px rgba(0, 0, 0, 0.55);
@@ -231,9 +231,9 @@
 
 /* Bright glass: light button */
 .btn-primary {
-  color: var(--espresso);
+  color: var(--ink);
   border: var(--lg-edge);
-  background: var(--lg-sheen), rgba(255, 253, 249, 0.78);
+  background: var(--lg-sheen), rgba(251, 253, 254, 0.78);
   box-shadow: var(--lg-rim), var(--lg-drop);
 }
 .btn-primary:hover {
@@ -264,25 +264,17 @@
 .order-fab {
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.38);
-  background: var(--lg-amber);
-  box-shadow: var(--lg-amber-shadow), 0 20px 40px -16px rgba(36, 26, 20, 0.55);
-  text-shadow: 0 1px 1px rgba(90, 40, 10, 0.35);
+  background: var(--lg-brick);
+  box-shadow: var(--lg-brick-shadow), 0 20px 40px -16px rgba(16, 32, 43, 0.55);
+  text-shadow: 0 1px 1px rgba(92, 28, 16, 0.35);
 }
 .order-fab:hover {
-  background: var(--lg-amber-hover);
+  background: var(--lg-brick-hover);
 }
 
 /* --------------------------------------------------------------------------
    3. Page sections: cards, chips, rows
    -------------------------------------------------------------------------- */
-
-.hero-badge {
-  background: var(--lg-sheen-dark), rgba(255, 255, 255, 0.1);
-  border: var(--lg-edge-dark);
-  box-shadow: var(--lg-rim-dark), 0 14px 34px -18px rgba(0, 0, 0, 0.6);
-  -webkit-backdrop-filter: blur(18px) saturate(185%);
-  backdrop-filter: blur(18px) saturate(185%);
-}
 
 /* Light glass cards */
 .glass,
@@ -307,7 +299,7 @@
 }
 .hours-note {
   border-radius: var(--lg-radius-sm);
-  border-left: 3px solid var(--amber);
+  border-left: 3px solid var(--brick);
 }
 .hours-aside {
   background: var(--lg-sheen), var(--lg-fill-strong);
@@ -323,7 +315,7 @@
   transform: translateY(-3px);
 }
 
-/* Dark glass cards (service cards on the espresso band) */
+/* Dark glass cards (cards on the dark band) */
 .menu-grid .menu-card,
 .menu-grid .menu-card:nth-child(2n),
 .menu-grid .menu-card:nth-child(3n),
@@ -336,40 +328,24 @@
   backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-sat)) brightness(1.06);
 }
 .menu-grid .menu-card:hover {
-  background: var(--lg-sheen-dark), rgba(255, 253, 249, 0.16);
+  background: var(--lg-sheen-dark), rgba(251, 253, 254, 0.16);
   border-color: rgba(255, 255, 255, 0.34);
   transform: translateY(-3px);
 }
 
 .map-body {
   border-radius: var(--lg-radius-sm);
-  background: var(--lg-sheen-dark), rgba(24, 16, 11, 0.5);
+  background: var(--lg-sheen-dark), rgba(6, 24, 36, 0.5);
   border: var(--lg-edge-dark);
   box-shadow: var(--lg-rim-dark);
 }
 .rating-card {
   border-radius: var(--lg-radius);
-  background: var(--lg-sheen-dark), rgba(36, 26, 20, 0.78);
+  background: var(--lg-sheen-dark), rgba(16, 32, 43, 0.78);
   border: var(--lg-edge-dark);
-  box-shadow: var(--lg-rim-dark), 0 26px 54px -26px rgba(36, 26, 20, 0.7);
+  box-shadow: var(--lg-rim-dark), 0 26px 54px -26px rgba(16, 32, 43, 0.7);
 }
 
-/* Photos get the same specular edge so they sit in the glass language. */
-.shot-main,
-.shot-inset {
-  border-radius: var(--lg-radius);
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.4), var(--lg-drop);
-}
-.shot-inset {
-  border: 4px solid rgba(255, 255, 255, 0.55);
-  border-radius: calc(var(--lg-radius) - 6px);
-}
-.tag {
-  border-radius: 999px;
-  background: var(--lg-sheen), rgba(255, 255, 255, 0.5);
-  border: var(--lg-edge);
-  box-shadow: var(--lg-rim);
-}
 
 /* --------------------------------------------------------------------------
    4. Mobile menu
@@ -377,9 +353,9 @@
 
 .mobile-menu {
   background:
-    radial-gradient(60% 45% at 20% 18%, rgba(194, 115, 58, 0.5), transparent 70%),
-    radial-gradient(55% 45% at 85% 82%, rgba(111, 125, 99, 0.4), transparent 70%),
-    rgba(30, 20, 14, 0.78);
+    radial-gradient(60% 45% at 20% 18%, rgba(74, 171, 219, 0.5), transparent 70%),
+    radial-gradient(55% 45% at 85% 82%, rgba(150, 214, 240, 0.4), transparent 70%),
+    rgba(8, 30, 44, 0.78);
   -webkit-backdrop-filter: blur(30px) saturate(170%);
   backdrop-filter: blur(30px) saturate(170%);
 }
@@ -407,14 +383,14 @@
 
 .order-overlay {
   background:
-    radial-gradient(60% 50% at 25% 20%, rgba(194, 115, 58, 0.28), transparent 70%),
-    rgba(24, 16, 11, 0.5);
+    radial-gradient(60% 50% at 25% 20%, rgba(74, 171, 219, 0.28), transparent 70%),
+    rgba(6, 24, 36, 0.5);
   -webkit-backdrop-filter: blur(16px) saturate(150%);
   backdrop-filter: blur(16px) saturate(150%);
 }
 .order-panel {
   border-radius: 32px;
-  background: var(--lg-sheen), rgba(255, 252, 246, 0.8);
+  background: var(--lg-sheen), rgba(250, 253, 255, 0.8);
   border: var(--lg-edge);
   box-shadow: var(--lg-rim), 0 44px 100px -34px rgba(0, 0, 0, 0.7);
   -webkit-backdrop-filter: blur(34px) saturate(190%) brightness(1.04);
@@ -427,21 +403,21 @@
   border-color: rgba(255, 255, 255, 0.5);
 }
 .order-cart-col {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.34), rgba(239, 229, 213, 0.34));
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.34), rgba(213, 234, 246, 0.34));
   border-left-color: rgba(255, 255, 255, 0.55);
 }
 .order-close,
 .mi-add {
   background: var(--lg-sheen), rgba(255, 255, 255, 0.5);
   border: var(--lg-edge);
-  box-shadow: var(--lg-rim), 0 6px 14px -8px rgba(36, 26, 20, 0.35);
+  box-shadow: var(--lg-rim), 0 6px 14px -8px rgba(16, 32, 43, 0.35);
 }
 .mi-add:hover,
 .order-close:hover {
-  background: var(--lg-amber);
+  background: var(--lg-brick);
   color: #fff;
   border-color: rgba(255, 255, 255, 0.4);
-  box-shadow: var(--lg-amber-shadow);
+  box-shadow: var(--lg-brick-shadow);
 }
 .menu-item {
   border-bottom-color: rgba(255, 255, 255, 0.55);
@@ -459,10 +435,10 @@
 .order-tab[aria-selected='true'] {
   color: #fff;
   border-color: rgba(255, 255, 255, 0.3);
-  background: linear-gradient(180deg, rgba(70, 52, 40, 0.92), rgba(36, 26, 20, 0.95));
+  background: linear-gradient(180deg, rgba(32, 60, 76, 0.92), rgba(16, 32, 43, 0.95));
   box-shadow:
     inset 1.5px 1.5px 0 -0.5px rgba(255, 255, 255, 0.35),
-    0 8px 18px -8px rgba(36, 26, 20, 0.7);
+    0 8px 18px -8px rgba(16, 32, 43, 0.7);
 }
 
 /* Cart */
@@ -491,17 +467,17 @@
 .order-next {
   color: #fff;
   border: 1px solid rgba(255, 255, 255, 0.3);
-  background: var(--lg-amber);
-  box-shadow: var(--lg-amber-shadow);
-  text-shadow: 0 1px 1px rgba(90, 40, 10, 0.35);
+  background: var(--lg-brick);
+  box-shadow: var(--lg-brick-shadow);
+  text-shadow: 0 1px 1px rgba(92, 28, 16, 0.35);
   padding: 16px 20px;
 }
 .order-next:hover:not(:disabled) {
-  background: var(--lg-amber-hover);
+  background: var(--lg-brick-hover);
 }
 .order-next:disabled {
   background: var(--lg-sheen), rgba(255, 255, 255, 0.42);
-  color: rgba(36, 26, 20, 0.5);
+  color: rgba(16, 32, 43, 0.5);
   border-color: rgba(255, 255, 255, 0.6);
   box-shadow: var(--lg-rim);
   text-shadow: none;
@@ -525,7 +501,7 @@
   background: rgba(255, 255, 255, 0.45);
   border: 1px solid rgba(255, 255, 255, 0.6);
   box-shadow:
-    inset 0 2px 5px rgba(36, 26, 20, 0.08),
+    inset 0 2px 5px rgba(16, 32, 43, 0.08),
     inset 0 -1px 0 rgba(255, 255, 255, 0.7);
   -webkit-backdrop-filter: blur(10px) saturate(160%);
   backdrop-filter: blur(10px) saturate(160%);
@@ -535,10 +511,10 @@
 .field select:focus,
 .field textarea:focus {
   background: rgba(255, 255, 255, 0.72);
-  border-color: rgba(194, 115, 58, 0.7);
+  border-color: rgba(74, 171, 219, 0.7);
   box-shadow:
-    inset 0 2px 5px rgba(36, 26, 20, 0.05),
-    0 0 0 4px rgba(194, 115, 58, 0.2);
+    inset 0 2px 5px rgba(16, 32, 43, 0.05),
+    0 0 0 4px rgba(74, 171, 219, 0.2);
 }
 .field input:disabled,
 .field select:disabled,
@@ -555,8 +531,8 @@
   box-shadow: var(--lg-rim);
 }
 .confirm-mark {
-  background: var(--lg-amber);
-  box-shadow: var(--lg-amber-shadow);
+  background: var(--lg-brick);
+  box-shadow: var(--lg-brick-shadow);
 }
 .confirm-notice,
 .submit-error {
@@ -577,9 +553,9 @@
 
 .admin-shell {
   background:
-    radial-gradient(55% 40% at 12% 8%, rgba(194, 115, 58, 0.3), transparent 70%),
-    radial-gradient(50% 40% at 90% 90%, rgba(111, 125, 99, 0.3), transparent 70%),
-    var(--cream);
+    radial-gradient(55% 40% at 12% 8%, rgba(74, 171, 219, 0.3), transparent 70%),
+    radial-gradient(50% 40% at 90% 90%, rgba(150, 214, 240, 0.3), transparent 70%),
+    var(--milk);
 }
 .admin-gate-card,
 .admin-stat,
@@ -605,7 +581,7 @@
   border-radius: 16px;
   background: rgba(255, 255, 255, 0.5);
   border: 1px solid rgba(255, 255, 255, 0.65);
-  box-shadow: inset 0 2px 5px rgba(36, 26, 20, 0.08);
+  box-shadow: inset 0 2px 5px rgba(16, 32, 43, 0.08);
 }
 .admin-btn {
   border-radius: 999px;
@@ -618,12 +594,12 @@
 }
 .admin-btn-primary {
   color: #fff;
-  background: var(--lg-amber);
+  background: var(--lg-brick);
   border-color: rgba(255, 255, 255, 0.3);
-  box-shadow: var(--lg-amber-shadow);
+  box-shadow: var(--lg-brick-shadow);
 }
 .admin-btn-primary:hover:not(:disabled) {
-  background: var(--lg-amber-hover);
+  background: var(--lg-brick-hover);
 }
 .admin-range,
 .admin-filters {
@@ -662,10 +638,10 @@
 /* No backdrop-filter support: keep text on near-opaque surfaces. */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .site-head .head-inner {
-    background: rgba(36, 26, 20, 0.82);
+    background: rgba(16, 32, 43, 0.82);
   }
   .site-head.scrolled .head-inner {
-    background: rgba(255, 252, 246, 0.97);
+    background: rgba(250, 253, 255, 0.97);
   }
   .glass,
   .fig,
@@ -680,13 +656,13 @@
   .admin-summary,
   .order-card,
   .admin-toolbar {
-    background: rgba(255, 253, 249, 0.96);
+    background: rgba(251, 253, 254, 0.96);
   }
   .menu-grid .menu-card {
-    background: rgba(58, 43, 33, 0.94);
+    background: rgba(24, 56, 74, 0.94);
   }
   .mobile-menu {
-    background: var(--espresso);
+    background: var(--ink);
   }
 }
 
@@ -716,6 +692,6 @@
   .contact-cell,
   .fig,
   .order-panel {
-    background: rgba(255, 253, 249, 0.97);
+    background: rgba(251, 253, 254, 0.97);
   }
 }

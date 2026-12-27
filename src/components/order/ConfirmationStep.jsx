@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { money } from '../../lib/utils.js'
+import { DEMO } from '../../data/site.js'
 import { Check } from '../ui/Icons.jsx'
 import { useReducedMotion } from '../../lib/useMotion.js'
 
@@ -52,13 +53,15 @@ export default function ConfirmationStep({ order, onNewOrder, onClose }) {
       </div>
 
       <h3 ref={headingRef} tabIndex={-1}>
-        Order received
+        {DEMO ? 'Test order received' : 'Order received'}
       </h3>
       <p className="confirm-lede">
-        Thanks {firstName} — we have your order. Show this reference at the counter when you arrive.
+        {DEMO
+          ? `Thanks ${firstName}. This went to the demo dashboard only. The cafe has not seen it, so there is nothing to collect.`
+          : `Thanks ${firstName} — we have your order. Show this reference at the counter when you arrive.`}
       </p>
 
-      {notSent && notice && (
+      {!DEMO && notSent && notice && (
         <div className="confirm-notice" role="status">
           <strong>Heads up</strong>
           <p>{notice}</p>

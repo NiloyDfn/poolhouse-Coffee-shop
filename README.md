@@ -9,7 +9,6 @@ poolhouse-coffee-react-v2/
 ├── index.html                  # Vite entry, fonts + meta
 ├── vite.config.js              # base: './' + /api dev proxy
 ├── .env.example                # every server setting, documented
-├── public/images/              # hero, latte, pastries, interior, espresso
 ├── scripts/dev-all.js          # runs API + Vite together
 ├── server/
 │   ├── start.js                # CLI entry (loads .env, starts Express)
@@ -29,14 +28,16 @@ poolhouse-coffee-react-v2/
 │       └── errors.js           # ApiError + helpers
 ├── src/
 │   ├── App.jsx                 # page composition + shared state
-│   ├── main.jsx                # route switch: #/admin → AdminPage, else App
+│   ├── main.jsx                # route switch: #/admin, #/gallery, else home
 │   ├── admin/                  # staff order board
 │   │   ├── AdminPage.jsx       # polling, filters, search, optimistic status
 │   │   ├── AdminLogin.jsx      # token gate (sessionStorage)
 │   │   └── OrderCard.jsx       # one order: due/overdue, lines, status actions
 │   ├── styles/global.css       # design system + order UI + API states
 │   ├── styles/admin.css        # dense staff-tool styling
-│   ├── data/{site,menu}.js     # business details, 22 menu items
+│   ├── data/{site,menu}.js     # business details, 22 sample menu items
+│   ├── data/gallery.js         # the Instagram posts shown on the site
+│   ├── styles/poolside.css     # type, hero, photo strip, gallery
 │   ├── lib/
 │   │   ├── api.js              # typed client for /api/*, timeouts, retryable errors
 │   │   ├── adminApi.js         # admin client, Bearer token, 401 handling
@@ -46,14 +47,29 @@ poolhouse-coffee-react-v2/
 │   │   ├── useCart.js          # cart + localStorage
 │   │   ├── useMotion.js        # reduced motion, scroll state
 │   │   └── utils.js            # money(), scrollToId()
-│   └── components/             # Header, Hero, About, Services, OpeningHours,
-│                               # Location, Contact, Footer, OrderFab, MobileMenu,
-│                               # ui/Icons, order/{OrderModal,MenuStep,CartPanel,
+│   └── components/             # Header, Hero, PhotoStrip, GalleryPage, InstagramPost,
+│                               # About, Services, OpeningHours, Location, Contact,
+│                               # Footer, DemoBar, OrderFab, MobileMenu,
+│                               # ui/{Icons,PoolWater,FloatingCup}, order/{OrderModal,MenuStep,CartPanel,
 │                               # DetailsStep,ConfirmationStep}
 └── tests/
     ├── api.test.js             # 33 API tests, node:test, no network
     └── admin.test.js           # 15 pickup-resolution + admin board tests
 ```
+
+## Before the cafe takes it on
+
+`DEMO` in `src/data/site.js` is `true`. While it is, the site says it is a
+concept, asks search engines not to list it, and marks orders as tests. Set it
+to `false` once Poolhouse Coffee has agreed to use the site, and check the
+menu, prices and text with them first.
+
+## Photos and video
+
+The posts come from the cafe's Instagram through Instagram's own embed, so
+nothing is copied into this repo. To add or swap one, edit `src/data/gallery.js`:
+open the post in Instagram, Share > Copy link, and use the part after `/p/` or
+`/reel/` as `code`. `home: true` puts it in the home page strip.
 
 ## Quick start
 
@@ -75,7 +91,7 @@ Other scripts:
 | `npm run dev:all` | API + Vite together |
 | `npm run build` | production bundle in `dist/` |
 | `npm run preview` | serve the built bundle (proxies `/api` too) |
-| `npm test` | 79 tests via `node --test` |
+| `npm test` | 85 tests via `node --test` |
 
 Node 18+ required.
 
@@ -605,5 +621,6 @@ All business details live in `src/data/site.js` — name, rating (4.3/5, 9 revie
 phone, opening hours, website, Instagram, Facebook and the Bing Maps directions link.
 Change them there and every section updates. Menu items and prices live in
 `src/data/menu.js`, which the server also imports.
-#   p o o l h o u s e - C o f f e e - s h o p  
+#   p o o l h o u s e - C o f f e e - s h o p 
+ 
  

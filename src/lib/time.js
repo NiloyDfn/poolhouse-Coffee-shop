@@ -1,4 +1,4 @@
-import { HOURS } from '../data/site.js'
+import { CLOSURE, HOURS } from '../data/site.js'
 
 const DAY_INDEX = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 }
 const DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
@@ -30,6 +30,24 @@ export function melbourneNow(date = new Date()) {
   }
 }
 
+/** The date in Melbourne as YYYY-MM-DD. */
+export function melbourneDate(date = new Date()) {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Australia/Melbourne' }).format(date)
+}
+
+/** "On holiday, back Monday 4 January", or null when trading as normal. */
+export function closureLabel(date = new Date(), closure = CLOSURE) {
+  const today = melbourneDate(date)
+  if (!closure || today < closure.from || today >= closure.reopens) return null
+  const back = new Intl.DateTimeFormat('en-AU', {
+    timeZone: 'UTC',
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+  }).format(new Date(`${closure.reopens}T00:00:00Z`))
+  return `On holiday, back ${back.replace(',', '')}`
+}
+
 /** 435 -> "7:15am" */
 export function fmtTime(mins) {
   const h = Math.floor(mins / 60)
@@ -43,7 +61,9 @@ export function fmtTime(mins) {
 /**
  * Live open/closed state plus the human label shown in the status pill.
  */
-export function getOpenStatus(now = melbourneNow()) {
+export function getOpenStatus(now = melbourneNow(), closed = closureLabel()) {
+  if (closed) return { isOpen: false, label: closed }
+
   const today = HOURS[now.day]
   const mins = now.hour * 60 + now.minute
 

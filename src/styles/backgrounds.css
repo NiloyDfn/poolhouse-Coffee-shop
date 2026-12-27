@@ -4,8 +4,7 @@
    A single continuous backdrop for the whole page, then one deliberate
    treatment per section on top of it.
 
-   The palette is untouched: espresso #241a14, cream #f7f1e7, paper #fffdf9,
-   amber #c2733a, sage #6f7d63. Only surfaces, light and depth change.
+   Palette: ink, milk, paper, brick and pool blue (see global.css).
 
    Layer order inside every section (bottom to top):
      1. the section's own base gradient  (section background)
@@ -15,30 +14,30 @@
 
    Consecutive sections share their boundary colour exactly, so the page reads
    as one wash rather than a stack of blocks. Where a light section meets the
-   dark espresso band the seam is softened with a shadow band instead of a
+   dark band the seam is softened with a shadow band instead of a
    hard line.
    ========================================================================== */
 
 :root {
-  /* Glass — light surfaces (cream / paper sections) */
+  /* Glass — light surfaces (light sections) */
   --glass-blur: 20px;
   --glass-sat: 170%;
   --glass-radius: 20px;
   --glass-radius-sm: 14px;
-  --glass-bg: rgba(255, 253, 249, 0.62);
-  --glass-bg-strong: rgba(255, 253, 249, 0.8);
-  --glass-bg-panel: rgba(255, 253, 249, 0.9);
+  --glass-bg: rgba(251, 253, 254, 0.62);
+  --glass-bg-strong: rgba(251, 253, 254, 0.8);
+  --glass-bg-panel: rgba(251, 253, 254, 0.9);
   --glass-border: rgba(255, 255, 255, 0.7);
   --glass-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.85),
-    inset 0 -1px 0 rgba(36, 26, 20, 0.04),
-    0 1px 2px rgba(36, 26, 20, 0.04),
-    0 18px 40px -24px rgba(36, 26, 20, 0.34),
-    0 40px 80px -50px rgba(36, 26, 20, 0.3);
+    inset 0 -1px 0 rgba(16, 32, 43, 0.04),
+    0 1px 2px rgba(16, 32, 43, 0.04),
+    0 18px 40px -24px rgba(16, 32, 43, 0.34),
+    0 40px 80px -50px rgba(16, 32, 43, 0.3);
 
-  /* Glass — dark surfaces (espresso band, footer, hero) */
-  --glass-bg-dark: rgba(255, 253, 249, 0.075);
-  --glass-border-dark: rgba(247, 241, 231, 0.22);
+  /* Glass — dark surfaces (dark band, footer) */
+  --glass-bg-dark: rgba(251, 253, 254, 0.075);
+  --glass-border-dark: rgba(243, 250, 254, 0.22);
   --glass-shadow-dark:
     inset 0 1px 0 rgba(255, 255, 255, 0.18),
     inset 0 -1px 0 rgba(0, 0, 0, 0.18),
@@ -46,20 +45,20 @@
     0 24px 50px -28px rgba(0, 0, 0, 0.7);
 
   /* Section boundary colours — shared so the seams line up exactly. */
-  --tone-hero-foot: #fbf3e6;
-  --tone-about-foot: #f4e8d6;
-  --tone-band-top: #3a2b21;
-  --tone-band-foot: #1b1310;
-  --tone-hours-top: #f4e8d6;
-  --tone-hours-foot: #faf2e4;
-  --tone-visit-foot: #f2e6d3;
-  --tone-contact-foot: #fbf4e8;
+  --tone-hero-foot: #e9f6fd;
+  --tone-about-foot: #dff2fc;
+  --tone-band-top: #17607f;
+  --tone-band-foot: #082a3e;
+  --tone-hours-top: #dff2fc;
+  --tone-hours-foot: #eff8fd;
+  --tone-visit-foot: #dff1fb;
+  --tone-contact-foot: #f2fafe;
 }
 
 /* --------------------------------------------------------------------------
    0. Page-wide wash
    --------------------------------------------------------------------------
-   A fixed, very soft warm gradient behind everything. It is what the glass
+   A fixed, very soft blue gradient behind everything. It is what the glass
    panels actually sample when a section's own gradient is thin, and it stops
    the page from ever reading as flat white.
    -------------------------------------------------------------------------- */
@@ -67,8 +66,8 @@
 body {
   background-color: var(--paper);
   background-image:
-    radial-gradient(120% 80% at 50% -10%, rgba(194, 115, 58, 0.1), transparent 60%),
-    linear-gradient(180deg, #fbf4e8 0%, #f7eddd 100%);
+    radial-gradient(120% 80% at 50% -10%, rgba(74, 171, 219, 0.1), transparent 60%),
+    linear-gradient(180deg, #f2fafe 0%, #eaf6fd 100%);
   background-attachment: fixed;
 }
 
@@ -131,64 +130,15 @@ body {
 }
 
 /* --------------------------------------------------------------------------
-   3. HERO
+   4. ABOUT
    --------------------------------------------------------------------------
-   The photo stays the subject. On top of it: a warm amber light leak from the
-   top right, a deep espresso vignette so the headline always has contrast, a
-   grain pass, and a long fade into the About section's paper.
-   -------------------------------------------------------------------------- */
-
-.hero {
-  background-color: var(--espresso);
-  isolation: isolate;
-}
-
-.hero-bg::after {
-  background:
-    radial-gradient(90% 70% at 78% 6%, rgba(194, 115, 58, 0.34), transparent 62%),
-    radial-gradient(70% 60% at 8% 92%, rgba(111, 125, 99, 0.2), transparent 66%),
-    linear-gradient(180deg, rgba(20, 13, 9, 0.62) 0%, rgba(20, 13, 9, 0.34) 34%, rgba(20, 13, 9, 0.72) 78%, rgba(20, 13, 9, 0.9) 100%);
-}
-
-/* Vignette + the fade into About. Sits above the photo, below the content. */
-.hero::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background:
-    radial-gradient(120% 90% at 50% 40%, transparent 42%, rgba(16, 10, 7, 0.5) 100%),
-    linear-gradient(180deg, transparent 0%, transparent 72%, rgba(253, 248, 240, 0.06) 88%, var(--tone-hero-foot) 100%);
-}
-
-/* Grain over the photo. */
-.hero::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  opacity: 0.42;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
-  background-size: 180px 180px;
-  mix-blend-mode: overlay;
-  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 60%, transparent 100%);
-  mask-image: linear-gradient(180deg, #000 0%, #000 60%, transparent 100%);
-}
-
-/* --------------------------------------------------------------------------
-   4. ABOUT — paper warming into cream
-   --------------------------------------------------------------------------
-   A warm amber pool behind the copy, a sage pool behind the photo, and a
-   cream-to-paper gradient that hands off to the dark band below.
    -------------------------------------------------------------------------- */
 
 #about {
   background:
-    radial-gradient(58% 46% at 88% 6%, rgba(194, 115, 58, 0.3), transparent 64%),
-    radial-gradient(52% 44% at 2% 92%, rgba(111, 125, 99, 0.22), transparent 66%),
-    linear-gradient(180deg, var(--tone-hero-foot) 0%, #f8eedd 30%, #f5e9d5 62%, var(--tone-about-foot) 100%);
+    radial-gradient(58% 46% at 88% 6%, rgba(74, 171, 219, 0.3), transparent 64%),
+    radial-gradient(52% 44% at 2% 92%, rgba(150, 214, 240, 0.22), transparent 66%),
+    linear-gradient(180deg, var(--tone-hero-foot) 0%, #ecf7fd 30%, #e6f4fc 62%, var(--tone-about-foot) 100%);
 }
 #about .atmos i:nth-child(1) {
   width: 34vw;
@@ -197,7 +147,7 @@ body {
   max-height: 460px;
   top: -6%;
   right: 2%;
-  background: radial-gradient(circle, rgba(194, 115, 58, 0.5), rgba(194, 115, 58, 0) 62%);
+  background: radial-gradient(circle, rgba(74, 171, 219, 0.5), rgba(74, 171, 219, 0) 62%);
 }
 #about .atmos i:nth-child(2) {
   width: 30vw;
@@ -206,7 +156,7 @@ body {
   max-height: 400px;
   bottom: -8%;
   left: -4%;
-  background: radial-gradient(circle, rgba(111, 125, 99, 0.42), rgba(111, 125, 99, 0) 64%);
+  background: radial-gradient(circle, rgba(150, 214, 240, 0.42), rgba(150, 214, 240, 0) 64%);
 }
 #about .atmos i:nth-child(3) {
   width: 22vw;
@@ -215,23 +165,22 @@ body {
   max-height: 280px;
   top: 46%;
   left: 44%;
-  background: radial-gradient(circle, rgba(224, 164, 104, 0.34), rgba(224, 164, 104, 0) 64%);
+  background: radial-gradient(circle, rgba(191, 230, 250, 0.34), rgba(191, 230, 250, 0) 64%);
 }
 
 /* --------------------------------------------------------------------------
-   5. WHAT WE DO — the espresso band
+   5. ON THE COUNTER: the deep end
    --------------------------------------------------------------------------
-   Lit from the top right with an amber glow, cooled at the bottom left with
-   sage, and warmed by an ember low in the middle. The top edge carries a
-   shadow band so the light→dark seam reads as depth, not a cut.
+   The top edge carries a shadow band so the light to dark seam reads as depth,
+   not a cut.
    -------------------------------------------------------------------------- */
 
 #menu {
   background:
-    radial-gradient(64% 52% at 84% 2%, rgba(194, 115, 58, 0.34), transparent 62%),
-    radial-gradient(56% 50% at 4% 96%, rgba(111, 125, 99, 0.24), transparent 66%),
-    linear-gradient(180deg, var(--tone-band-top) 0%, #2c2018 16%, var(--espresso) 46%, #20170f 78%, var(--tone-band-foot) 100%);
-  color: var(--cream);
+    radial-gradient(64% 52% at 84% 2%, rgba(74, 171, 219, 0.34), transparent 62%),
+    radial-gradient(56% 50% at 4% 96%, rgba(150, 214, 240, 0.24), transparent 66%),
+    linear-gradient(180deg, var(--tone-band-top) 0%, #11506d 22%, #0d425c 52%, #0b374e 80%, var(--tone-band-foot) 100%);
+  color: var(--milk);
 }
 #menu::before {
   content: '';
@@ -240,7 +189,7 @@ body {
   height: 90px;
   z-index: 1;
   pointer-events: none;
-  background: linear-gradient(180deg, rgba(247, 239, 226, 0.16), transparent);
+  background: linear-gradient(180deg, rgba(226, 243, 252, 0.16), transparent);
 }
 #menu .atmos i:nth-child(1) {
   width: 38vw;
@@ -249,7 +198,7 @@ body {
   max-height: 520px;
   top: -10%;
   right: -2%;
-  background: radial-gradient(circle, rgba(194, 115, 58, 0.62), rgba(194, 115, 58, 0) 62%);
+  background: radial-gradient(circle, rgba(74, 171, 219, 0.62), rgba(74, 171, 219, 0) 62%);
   opacity: 0.9;
 }
 #menu .atmos i:nth-child(2) {
@@ -259,7 +208,7 @@ body {
   max-height: 430px;
   bottom: -12%;
   left: -6%;
-  background: radial-gradient(circle, rgba(111, 125, 99, 0.5), rgba(111, 125, 99, 0) 64%);
+  background: radial-gradient(circle, rgba(150, 214, 240, 0.5), rgba(150, 214, 240, 0) 64%);
   opacity: 0.8;
 }
 #menu .atmos i:nth-child(3) {
@@ -269,7 +218,7 @@ body {
   max-height: 340px;
   bottom: 4%;
   left: 42%;
-  background: radial-gradient(circle, rgba(224, 164, 104, 0.42), rgba(224, 164, 104, 0) 64%);
+  background: radial-gradient(circle, rgba(191, 230, 250, 0.42), rgba(191, 230, 250, 0) 64%);
   opacity: 0.7;
 }
 /* Grain reads as light dust on the dark band. */
@@ -279,14 +228,14 @@ body {
 }
 
 /* --------------------------------------------------------------------------
-   6. OPENING HOURS — cream easing back to paper
+   6. OPENING HOURS
    -------------------------------------------------------------------------- */
 
 #hours {
   background:
-    radial-gradient(54% 44% at 4% 8%, rgba(194, 115, 58, 0.28), transparent 64%),
-    radial-gradient(50% 44% at 96% 92%, rgba(111, 125, 99, 0.22), transparent 66%),
-    linear-gradient(180deg, var(--tone-hours-top) 0%, #f6ebd9 28%, #f8efdf 62%, var(--tone-hours-foot) 100%);
+    radial-gradient(54% 44% at 4% 8%, rgba(74, 171, 219, 0.28), transparent 64%),
+    radial-gradient(50% 44% at 96% 92%, rgba(150, 214, 240, 0.22), transparent 66%),
+    linear-gradient(180deg, var(--tone-hours-top) 0%, #e8f5fc 28%, #edf7fd 62%, var(--tone-hours-foot) 100%);
 }
 #hours::before {
   content: '';
@@ -295,7 +244,7 @@ body {
   height: 80px;
   z-index: 1;
   pointer-events: none;
-  background: linear-gradient(180deg, rgba(27, 19, 16, 0.14), transparent);
+  background: linear-gradient(180deg, rgba(8, 30, 44, 0.14), transparent);
 }
 #hours .atmos i:nth-child(1) {
   width: 32vw;
@@ -304,7 +253,7 @@ body {
   max-height: 430px;
   top: 2%;
   left: -6%;
-  background: radial-gradient(circle, rgba(194, 115, 58, 0.44), rgba(194, 115, 58, 0) 64%);
+  background: radial-gradient(circle, rgba(74, 171, 219, 0.44), rgba(74, 171, 219, 0) 64%);
 }
 #hours .atmos i:nth-child(2) {
   width: 30vw;
@@ -313,7 +262,7 @@ body {
   max-height: 400px;
   bottom: -8%;
   right: -4%;
-  background: radial-gradient(circle, rgba(111, 125, 99, 0.4), rgba(111, 125, 99, 0) 64%);
+  background: radial-gradient(circle, rgba(150, 214, 240, 0.4), rgba(150, 214, 240, 0) 64%);
 }
 #hours .atmos i:nth-child(3) {
   width: 20vw;
@@ -322,18 +271,18 @@ body {
   max-height: 260px;
   top: 48%;
   right: 28%;
-  background: radial-gradient(circle, rgba(224, 164, 104, 0.3), rgba(224, 164, 104, 0) 64%);
+  background: radial-gradient(circle, rgba(191, 230, 250, 0.3), rgba(191, 230, 250, 0) 64%);
 }
 
 /* --------------------------------------------------------------------------
-   7. FIND US — paper with a sage cast
+   7. FIND US
    -------------------------------------------------------------------------- */
 
 #visit {
   background:
-    radial-gradient(56% 46% at 96% 4%, rgba(111, 125, 99, 0.28), transparent 64%),
-    radial-gradient(50% 44% at 0% 96%, rgba(194, 115, 58, 0.28), transparent 66%),
-    linear-gradient(180deg, var(--tone-hours-foot) 0%, #f7ecdb 32%, #f4e8d5 68%, var(--tone-visit-foot) 100%);
+    radial-gradient(56% 46% at 96% 4%, rgba(150, 214, 240, 0.28), transparent 64%),
+    radial-gradient(50% 44% at 0% 96%, rgba(74, 171, 219, 0.28), transparent 66%),
+    linear-gradient(180deg, var(--tone-hours-foot) 0%, #ebf6fc 32%, #e4f3fb 68%, var(--tone-visit-foot) 100%);
 }
 #visit .atmos i:nth-child(1) {
   width: 34vw;
@@ -342,7 +291,7 @@ body {
   max-height: 460px;
   top: -6%;
   right: -4%;
-  background: radial-gradient(circle, rgba(111, 125, 99, 0.46), rgba(111, 125, 99, 0) 64%);
+  background: radial-gradient(circle, rgba(150, 214, 240, 0.46), rgba(150, 214, 240, 0) 64%);
 }
 #visit .atmos i:nth-child(2) {
   width: 30vw;
@@ -351,7 +300,7 @@ body {
   max-height: 400px;
   bottom: -10%;
   left: -4%;
-  background: radial-gradient(circle, rgba(194, 115, 58, 0.42), rgba(194, 115, 58, 0) 64%);
+  background: radial-gradient(circle, rgba(74, 171, 219, 0.42), rgba(74, 171, 219, 0) 64%);
 }
 #visit .atmos i:nth-child(3) {
   width: 22vw;
@@ -360,18 +309,18 @@ body {
   max-height: 280px;
   top: 50%;
   left: 40%;
-  background: radial-gradient(circle, rgba(224, 164, 104, 0.28), rgba(224, 164, 104, 0) 64%);
+  background: radial-gradient(circle, rgba(191, 230, 250, 0.28), rgba(191, 230, 250, 0) 64%);
 }
 
 /* --------------------------------------------------------------------------
-   8. CONTACT — closing the page back to paper
+   8. CONTACT
    -------------------------------------------------------------------------- */
 
 #contact {
   background:
-    radial-gradient(54% 44% at 6% 4%, rgba(194, 115, 58, 0.28), transparent 64%),
-    radial-gradient(50% 44% at 94% 94%, rgba(111, 125, 99, 0.22), transparent 66%),
-    linear-gradient(180deg, var(--tone-visit-foot) 0%, #f5e9d6 30%, #f9f0e1 66%, var(--tone-contact-foot) 100%);
+    radial-gradient(54% 44% at 6% 4%, rgba(74, 171, 219, 0.28), transparent 64%),
+    radial-gradient(50% 44% at 94% 94%, rgba(150, 214, 240, 0.22), transparent 66%),
+    linear-gradient(180deg, var(--tone-visit-foot) 0%, #e6f4fc 30%, #f1f9fd 66%, var(--tone-contact-foot) 100%);
 }
 #contact .atmos i:nth-child(1) {
   width: 32vw;
@@ -380,7 +329,7 @@ body {
   max-height: 430px;
   top: -4%;
   left: -4%;
-  background: radial-gradient(circle, rgba(194, 115, 58, 0.42), rgba(194, 115, 58, 0) 64%);
+  background: radial-gradient(circle, rgba(74, 171, 219, 0.42), rgba(74, 171, 219, 0) 64%);
 }
 #contact .atmos i:nth-child(2) {
   width: 32vw;
@@ -389,7 +338,7 @@ body {
   max-height: 430px;
   bottom: -10%;
   right: -4%;
-  background: radial-gradient(circle, rgba(111, 125, 99, 0.4), rgba(111, 125, 99, 0) 64%);
+  background: radial-gradient(circle, rgba(150, 214, 240, 0.4), rgba(150, 214, 240, 0) 64%);
 }
 #contact .atmos i:nth-child(3) {
   width: 20vw;
@@ -398,11 +347,11 @@ body {
   max-height: 260px;
   top: 42%;
   right: 32%;
-  background: radial-gradient(circle, rgba(224, 164, 104, 0.28), rgba(224, 164, 104, 0) 64%);
+  background: radial-gradient(circle, rgba(191, 230, 250, 0.28), rgba(191, 230, 250, 0) 64%);
 }
 
 /* --------------------------------------------------------------------------
-   9. FOOTER — espresso, lit from above
+   9. FOOTER: lit from above
    -------------------------------------------------------------------------- */
 
 .site-foot {
@@ -410,9 +359,9 @@ body {
   isolation: isolate;
   overflow: hidden;
   background:
-    radial-gradient(80% 60% at 50% 0%, rgba(194, 115, 58, 0.22), transparent 62%),
-    linear-gradient(180deg, #2a1e16 0%, var(--espresso) 40%, #1a120e 100%);
-  color: rgba(247, 241, 231, 0.74);
+    radial-gradient(80% 60% at 50% 0%, rgba(74, 171, 219, 0.22), transparent 62%),
+    linear-gradient(180deg, #0e3a52 0%, #0b2c3f 45%, #071f2e 100%);
+  color: rgba(243, 250, 254, 0.74);
 }
 .site-foot::before {
   content: '';
@@ -421,7 +370,7 @@ body {
   height: 70px;
   z-index: 0;
   pointer-events: none;
-  background: linear-gradient(180deg, rgba(253, 250, 244, 0.14), transparent);
+  background: linear-gradient(180deg, rgba(240, 249, 254, 0.14), transparent);
 }
 .site-foot::after {
   content: '';
@@ -463,24 +412,13 @@ body {
 
 /* Sticky header — frosted once it leaves the hero. */
 .site-head.scrolled {
-  background: rgba(255, 253, 249, 0.72);
+  background: rgba(251, 253, 254, 0.72);
   -webkit-backdrop-filter: blur(18px) saturate(180%);
   backdrop-filter: blur(18px) saturate(180%);
   box-shadow:
     inset 0 -1px 0 rgba(255, 255, 255, 0.6),
-    0 1px 0 rgba(36, 26, 20, 0.07),
-    0 18px 40px -30px rgba(36, 26, 20, 0.5);
-}
-
-/* Hero badge. */
-.hero-badge {
-  background: rgba(255, 253, 249, 0.16);
-  border-color: rgba(247, 241, 231, 0.4);
-  -webkit-backdrop-filter: blur(12px) saturate(165%);
-  backdrop-filter: blur(12px) saturate(165%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.3),
-    0 14px 34px -20px rgba(0, 0, 0, 0.65);
+    0 1px 0 rgba(16, 32, 43, 0.07),
+    0 18px 40px -30px rgba(16, 32, 43, 0.5);
 }
 
 /* About stat chips. */
@@ -517,8 +455,8 @@ body {
   transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 .menu-grid .menu-card:hover {
-  background: rgba(255, 253, 249, 0.11);
-  border-color: rgba(247, 241, 231, 0.32);
+  background: rgba(251, 253, 254, 0.11);
+  border-color: rgba(243, 250, 254, 0.32);
 }
 
 /* Opening hours. */
@@ -542,7 +480,7 @@ body {
   border-radius: var(--glass-radius-sm);
   background: var(--glass-bg-strong);
   border: 1px solid var(--glass-border);
-  border-left: 2px solid var(--amber);
+  border-left: 2px solid var(--brick);
   box-shadow: var(--glass-shadow);
   -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
   backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
@@ -566,8 +504,8 @@ body {
   margin: 0 16px 16px;
   padding: 24px 26px;
   border-radius: var(--glass-radius-sm);
-  background: rgba(24, 16, 11, 0.58);
-  border: 1px solid rgba(247, 241, 231, 0.2);
+  background: rgba(6, 24, 36, 0.58);
+  border: 1px solid rgba(243, 250, 254, 0.2);
   -webkit-backdrop-filter: blur(16px) saturate(155%);
   backdrop-filter: blur(16px) saturate(155%);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
@@ -596,11 +534,11 @@ body {
 /* Rating card — dark glass on a light section, so the cream text stays legible. */
 .rating-card {
   border-radius: var(--glass-radius);
-  background: rgba(36, 26, 20, 0.86);
-  border: 1px solid rgba(247, 241, 231, 0.18);
+  background: rgba(16, 32, 43, 0.86);
+  border: 1px solid rgba(243, 250, 254, 0.18);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.14),
-    0 26px 54px -30px rgba(36, 26, 20, 0.72);
+    0 26px 54px -30px rgba(16, 32, 43, 0.72);
   -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
   backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
 }
@@ -610,7 +548,7 @@ body {
    -------------------------------------------------------------------------- */
 
 .order-overlay {
-  background: rgba(24, 16, 11, 0.62);
+  background: rgba(6, 24, 36, 0.62);
   -webkit-backdrop-filter: blur(12px) saturate(145%);
   backdrop-filter: blur(12px) saturate(145%);
 }
@@ -627,19 +565,19 @@ body {
 /* The panel already provides the frosted layer; a nested backdrop-filter here
    would sample the panel's own background and blur nothing. */
 .order-cart-col {
-  background: rgba(239, 229, 213, 0.55);
+  background: rgba(213, 234, 246, 0.55);
 }
 .order-fab {
-  background: rgba(194, 115, 58, 0.88);
+  background: rgba(74, 171, 219, 0.88);
   border: 1px solid rgba(255, 255, 255, 0.3);
   -webkit-backdrop-filter: blur(16px) saturate(175%);
   backdrop-filter: blur(16px) saturate(175%);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.34),
-    0 18px 40px -14px rgba(36, 26, 20, 0.68);
+    0 18px 40px -14px rgba(16, 32, 43, 0.68);
 }
 .order-fab:hover {
-  background: rgba(163, 90, 38, 0.94);
+  background: rgba(150, 52, 34, 0.94);
 }
 
 /* --------------------------------------------------------------------------
@@ -655,16 +593,16 @@ body {
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: rgba(247, 241, 231, 0.78);
-  border: 1px solid rgba(247, 241, 231, 0.26);
+  color: rgba(243, 250, 254, 0.78);
+  border: 1px solid rgba(243, 250, 254, 0.26);
   border-radius: 999px;
   padding: 7px 14px;
   transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
 }
 .foot-staff:hover {
-  color: var(--cream);
-  border-color: rgba(247, 241, 231, 0.52);
-  background: rgba(247, 241, 231, 0.1);
+  color: var(--milk);
+  border-color: rgba(243, 250, 254, 0.52);
+  background: rgba(243, 250, 254, 0.1);
 }
 .foot-staff svg {
   width: 13px;
@@ -674,21 +612,21 @@ body {
 
 .mobile-menu .mm-staff {
   margin-top: 20px;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-body);
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: rgba(247, 241, 231, 0.66);
-  border: 1px solid rgba(247, 241, 231, 0.26);
+  color: rgba(243, 250, 254, 0.66);
+  border: 1px solid rgba(243, 250, 254, 0.26);
   border-radius: 999px;
   padding: 10px 20px;
   text-decoration: none;
   transition: color 0.2s ease, border-color 0.2s ease;
 }
 .mobile-menu .mm-staff:hover {
-  color: var(--cream);
-  border-color: rgba(247, 241, 231, 0.52);
+  color: var(--milk);
+  border-color: rgba(243, 250, 254, 0.52);
 }
 
 /* --------------------------------------------------------------------------
@@ -761,7 +699,6 @@ body {
   .order-cart-col,
   .map-body,
   .site-head.scrolled,
-  .hero-badge,
   .order-fab {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
@@ -771,28 +708,28 @@ body {
   .hours-note,
   .hours-aside,
   .contact-cell {
-    background: rgba(255, 253, 249, 0.96);
+    background: rgba(251, 253, 254, 0.96);
   }
   .menu-grid .menu-card {
-    background: rgba(58, 43, 33, 0.94);
+    background: rgba(24, 56, 74, 0.94);
   }
   .order-panel {
     background: var(--paper);
   }
   .order-cart-col {
-    background: var(--cream);
+    background: var(--milk);
   }
   .site-head.scrolled {
-    background: rgba(255, 253, 249, 0.98);
+    background: rgba(251, 253, 254, 0.98);
   }
   .rating-card {
-    background: var(--espresso);
+    background: var(--ink);
   }
   .map-body {
-    background: rgba(24, 16, 11, 0.9);
+    background: rgba(6, 24, 36, 0.9);
   }
   .order-fab {
-    background: var(--amber);
+    background: var(--brick);
   }
 }
 
@@ -800,7 +737,6 @@ body {
    that some low-power compositors handle poorly. */
 @media (prefers-reduced-motion: reduce) {
   .sec::after,
-  .hero::after,
   .site-foot::after {
     mix-blend-mode: normal;
     opacity: 0.22;

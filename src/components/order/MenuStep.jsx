@@ -1,4 +1,5 @@
 import { CATEGORIES, MENU } from '../../data/menu.js'
+import { DEMO } from '../../data/site.js'
 import { money } from '../../lib/utils.js'
 
 /**
@@ -9,6 +10,9 @@ export default function MenuStep({ activeCat, onSelectCat, onAdd, listRef }) {
 
   return (
     <div className="order-menu-col">
+      {DEMO && (
+        <p className="demo-note">Sample menu. The prices are placeholders until the cafe confirms them.</p>
+      )}
       <div className="order-tabs" role="tablist" aria-label="Menu categories">
         {CATEGORIES.map((cat) => (
           <button

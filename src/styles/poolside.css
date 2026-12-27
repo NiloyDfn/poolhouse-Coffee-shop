@@ -1,0 +1,765 @@
+/* ==========================================================================
+   Poolhouse Coffee — type, hero, photos and gallery
+   Loaded last.
+   ========================================================================== */
+
+:root {
+  --demo-h: 34px;
+}
+
+/* ---------- Type: condensed capitals, like the cafe's own sign ---------- */
+h1,
+h2,
+h3,
+h4 {
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+.sec-head h2,
+.loc-copy h2,
+.strip-head h2,
+.dive-end h2 {
+  font-size: clamp(2.9rem, 7.4vw, 5.4rem);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.sec-head {
+  margin-bottom: 44px;
+}
+.sec-head p {
+  font-size: 1.12rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.about-copy .lead {
+  font-size: clamp(1.95rem, 3.7vw, 3rem);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: 0;
+  margin-bottom: 24px;
+}
+.about-copy p {
+  font-size: 1.1rem;
+  line-height: 1.65;
+}
+.fig b {
+  font-size: 2.5rem;
+  letter-spacing: 0;
+}
+.fig span {
+  font-size: 0.92rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.menu-card {
+  padding: 30px 28px 32px;
+}
+.menu-card h3,
+.hours-aside h3,
+.map-body h3 {
+  font-size: 1.85rem;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.menu-card p {
+  font-size: 1.04rem;
+  line-height: 1.55;
+  color: rgba(243, 250, 254, 0.82);
+}
+.hours-row .day {
+  font-size: 1.42rem;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.hours-row .time {
+  font-size: 1.05rem;
+}
+.addr {
+  font-size: clamp(1.5rem, 2.6vw, 1.95rem);
+  font-weight: 600;
+  line-height: 1.2;
+}
+.contact-cell .cell-value {
+  font-size: clamp(1.5rem, 2.5vw, 1.9rem);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.brand-name {
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.mobile-menu a:not(.mm-staff) {
+  font-size: 2.5rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.status-pill {
+  font-size: 0.98rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* ---------- Concept notice ---------- */
+.demo-bar {
+  position: relative;
+  z-index: 2;
+  min-height: var(--demo-h);
+  padding: 8px 14px;
+  /* A hair short of opaque: Chrome otherwise clips the water canvas behind it. */
+  background: rgba(16, 32, 43, 0.99);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+  text-align: center;
+}
+.demo-note {
+  margin: 0 0 16px;
+  padding: 11px 15px;
+  border-radius: 14px;
+  background: rgba(74, 171, 219, 0.18);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+/* ---------- Header: dark on light glass, over water ---------- */
+.site-head {
+  transition: top 0.35s ease;
+}
+.demo-bar ~ .site-head {
+  top: var(--demo-h);
+}
+.demo-bar ~ .site-head.scrolled {
+  top: 0;
+}
+.site-head .head-inner,
+.site-head.scrolled .head-inner {
+  background: var(--lg-sheen), rgba(250, 253, 255, 0.62);
+  border: var(--lg-edge);
+  box-shadow: var(--lg-rim), var(--lg-drop);
+}
+.site-head .brand,
+.site-head .nav a,
+.site-head .burger {
+  color: var(--ink);
+}
+.nav a {
+  font-size: 16px;
+  letter-spacing: 0;
+  opacity: 1;
+}
+.nav a:hover {
+  background: rgba(255, 255, 255, 0.7);
+}
+.brand-mark,
+.burger {
+  background: rgba(255, 255, 255, 0.55);
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  min-height: calc(100svh - var(--demo-h));
+  align-items: stretch;
+  padding: 108px 0 36px;
+  background: #a6d9f3;
+}
+.water {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.hero-inner {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 30px;
+}
+.hero-sign {
+  /* As big as the width allows, or the height left once the panel has its space. */
+  font-size: clamp(5rem, min(23.6vw, (100svh - 423px) / 1.64), 19rem);
+  font-weight: 700;
+  line-height: 0.82;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin-left: -0.03em;
+}
+.hero-sign span {
+  display: block;
+  width: max-content;
+}
+/* The water is drawing the letters now; the real ones stay for screen readers. */
+.hero[data-wet] .hero-sign {
+  color: transparent;
+}
+.cup {
+  position: absolute;
+  z-index: 1;
+  width: clamp(168px, min(24vw, 36svh), 350px);
+  top: -26px;
+  right: 2%;
+  pointer-events: none;
+  will-change: transform;
+}
+.cup svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.hero-panel {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 24px 44px;
+  align-items: end;
+  padding: 28px 32px;
+  border-radius: 30px;
+  background: var(--lg-sheen), rgba(248, 253, 255, 0.6);
+}
+.hero-lede {
+  max-width: 30ch;
+  margin-bottom: 22px;
+  font-size: clamp(1.25rem, 2vw, 1.6rem);
+  font-weight: 500;
+  line-height: 1.32;
+  color: var(--ink);
+}
+.hero-facts {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+.hero-facts .status-pill {
+  margin: 0;
+  font-size: 1.05rem;
+}
+.hero-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  text-decoration-color: rgba(16, 32, 43, 0.3);
+  text-underline-offset: 4px;
+}
+.hero-rating .stars {
+  color: #d58a12;
+}
+.btn {
+  font-size: 16px;
+  letter-spacing: 0;
+}
+
+/* ---------- Instagram posts ---------- */
+.ig-figure {
+  margin: 0;
+}
+.ig {
+  position: relative;
+  min-height: 590px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #fff;
+}
+.ig-ready {
+  min-height: 0;
+}
+.ig-slot iframe {
+  display: block;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.ig-cover {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 26px;
+  color: var(--ink);
+  text-decoration: none;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.5) 1.5px, transparent 1.5px) 0 0 / 46px 46px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.5) 1.5px, transparent 1.5px) 0 0 / 46px 46px,
+    linear-gradient(165deg, #d3eefb, #8ccdee);
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+.ig-ready .ig-cover {
+  opacity: 0;
+  visibility: hidden;
+}
+.ig-cover strong {
+  max-width: 9ch;
+  font-family: var(--font-display);
+  font-size: 2.9rem;
+  font-weight: 700;
+  line-height: 0.92;
+  text-transform: uppercase;
+}
+.ig-failed .ig-cover span:last-child {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.ig-kind {
+  position: absolute;
+  top: 22px;
+  left: 24px;
+}
+.ig-kind svg {
+  width: 26px;
+  height: 26px;
+}
+.ig-figure figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 12px 7px;
+  font-size: 1.02rem;
+  font-weight: 600;
+}
+.ig-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 10px 2px 7px;
+  border-radius: 999px;
+  background: var(--brick);
+  color: #fff;
+  font-size: 0.82rem;
+}
+.ig-tag svg {
+  width: 13px;
+  height: 13px;
+}
+
+/* ---------- Home page photo strip ---------- */
+.strip {
+  padding: 84px 0 76px;
+  overflow: hidden;
+  /* The white lip of the pool. */
+  border-top: 12px solid #fdfeff;
+  background: linear-gradient(180deg, rgba(16, 60, 84, 0.2), transparent 16px), linear-gradient(180deg, #d9f0fb 0%, var(--tone-hero-foot) 45%, var(--tone-hero-foot) 100%);
+}
+.strip-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px 32px;
+  margin-bottom: 20px;
+}
+.strip-head p {
+  font-size: 1.12rem;
+}
+.strip-head a,
+.dive-head a {
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
+.strip-track {
+  --edge: max(20px, calc((100vw - var(--max)) / 2 + 28px));
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--edge);
+  padding: 14px var(--edge) 34px;
+  scrollbar-width: none;
+}
+.strip-track::-webkit-scrollbar {
+  display: none;
+}
+.strip-track:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: -6px;
+}
+.strip-card {
+  flex: 0 0 min(88vw, 358px);
+  scroll-snap-align: start;
+  padding: 8px;
+  border-radius: 28px;
+}
+.strip-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.strip-controls {
+  display: flex;
+  gap: 8px;
+}
+.strip-controls button {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: var(--lg-edge);
+  border-radius: 50%;
+  background: var(--lg-sheen), rgba(255, 255, 255, 0.6);
+  box-shadow: var(--lg-rim), var(--lg-drop);
+  color: var(--ink);
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+.strip-controls button:hover {
+  transform: translateY(-2px);
+}
+.strip-controls svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* ---------- About photo ---------- */
+.about-media.glass {
+  justify-self: end;
+  width: min(100%, 420px);
+  padding: 10px;
+  border-radius: 30px;
+}
+
+/* ---------- Map ---------- */
+.map-card {
+  justify-content: stretch;
+  background: var(--lg-sheen), rgba(255, 255, 255, 0.55);
+}
+.map-card iframe {
+  display: block;
+  flex: 1;
+  width: 100%;
+  min-height: 330px;
+  border: 0;
+}
+.map-body {
+  margin: 12px;
+  background: var(--lg-sheen-dark), rgba(6, 24, 36, 0.88);
+}
+
+.map-btn {
+  color: #fff;
+}
+.addr {
+  margin-bottom: 28px;
+}
+.sec-dark .sec-head p {
+  color: rgba(243, 250, 254, 0.84);
+}
+.rating-card {
+  background: var(--lg-sheen-dark), rgba(10, 34, 48, 0.94);
+}
+.rating-score {
+  font-size: 3.6rem;
+  letter-spacing: 0;
+}
+.rating-meta p {
+  font-size: 1.05rem;
+  color: rgba(243, 250, 254, 0.88);
+}
+
+/* ---------- Order window and staff sign in ---------- */
+.order-panel,
+.admin-gate-card {
+  background: var(--lg-sheen), rgba(247, 252, 255, 0.94);
+}
+.confirm-block {
+  padding: 14px 18px;
+}
+.confirm-mark {
+  color: #fff;
+}
+
+/* ---------- Footer: four boxes ---------- */
+.foot-top {
+  grid-template-columns: 1.35fr 1fr 1fr 1fr;
+  gap: 14px;
+  padding-bottom: 26px;
+  border-bottom: 0;
+}
+.foot-top > div {
+  padding: 26px 24px;
+  border: var(--lg-edge-dark);
+  border-radius: var(--lg-radius);
+  background: var(--lg-sheen-dark), var(--lg-fill-dark);
+  box-shadow: var(--lg-rim-dark), var(--lg-drop-dark);
+}
+.foot-top p,
+.foot-col li,
+.foot-col a {
+  font-size: 1rem;
+  line-height: 1.55;
+  color: rgba(243, 250, 254, 0.88);
+}
+.foot-col h4 {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #fff;
+}
+.foot-bottom {
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: rgba(243, 250, 254, 0.76);
+}
+@media (min-width: 981px) {
+  /* Clear of the floating order button. */
+  .foot-bottom {
+    padding-right: 170px;
+  }
+}
+.foot-bottom > span {
+  max-width: 62ch;
+}
+
+/* ---------- Gallery: a dive ---------- */
+.dive {
+  --depth: 0;
+  position: relative;
+  isolation: isolate;
+  padding: 150px 0 0;
+}
+.dive-water {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: 100lvh;
+  background: linear-gradient(#a6d9f3, #6cb9de);
+}
+.dive-head {
+  margin-bottom: 64px;
+}
+.dive-head h1 {
+  font-size: clamp(6rem, 26vw, 18rem);
+  font-weight: 700;
+  line-height: 0.8;
+  text-transform: uppercase;
+  margin: 0 0 26px -0.03em;
+}
+.dive-head p {
+  width: fit-content;
+  max-width: 46ch;
+  padding: 16px 22px;
+  border: var(--lg-edge);
+  border-radius: 22px;
+  background: var(--lg-sheen), rgba(248, 253, 255, 0.66);
+  box-shadow: var(--lg-rim), var(--lg-drop);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+  font-size: 1.15rem;
+  line-height: 1.45;
+}
+.dive-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+  gap: 54px 34px;
+  align-items: start;
+  margin-block: 0;
+  list-style: none;
+}
+.dive-card {
+  padding: 8px;
+  border-radius: 28px;
+  background: rgba(250, 253, 255, 0.86);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  will-change: transform;
+}
+.dive-end {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 32px;
+  min-height: 92svh;
+  color: #fff;
+}
+.dive-end h2 {
+  max-width: 10ch;
+  font-size: clamp(3.4rem, 11vw, 8rem);
+}
+.gauge {
+  position: fixed;
+  right: 22px;
+  top: 50%;
+  z-index: 5;
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  transform: translateY(-50%);
+  color: color-mix(in srgb, #fff calc(var(--depth) * 220%), var(--ink));
+}
+.gauge b {
+  min-width: 3.2ch;
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.gauge-tube {
+  position: relative;
+  width: 12px;
+  height: 34svh;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.5);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.7);
+  overflow: hidden;
+}
+.gauge-tube i {
+  position: absolute;
+  inset: 0;
+  background: var(--brick);
+  transform: scaleY(var(--depth));
+  transform-origin: top;
+}
+.dive ~ .site-foot,
+main:has(.dive) ~ .site-foot {
+  background: #071f2e;
+}
+
+::selection {
+  background: var(--ink);
+  color: #fff;
+}
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+.sec-dark :focus-visible,
+.site-foot :focus-visible,
+.dive-end :focus-visible,
+.mobile-menu :focus-visible {
+  outline-color: #fff;
+}
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 1280px) {
+  .gauge {
+    top: auto;
+    right: auto;
+    bottom: 22px;
+    left: 18px;
+    padding: 9px 18px;
+    border: var(--lg-edge);
+    border-radius: 999px;
+    background: rgba(250, 253, 255, 0.9);
+    box-shadow: var(--lg-drop);
+    color: var(--ink);
+    transform: none;
+  }
+  .gauge-tube {
+    display: none;
+  }
+  .gauge b {
+    font-size: 1.45rem;
+    line-height: 1.15;
+  }
+}
+@media (max-width: 980px) and (orientation: portrait) {
+  .cup {
+    top: calc(39vw + 40px);
+    right: 4%;
+    width: min(46vw, 34svh);
+  }
+}
+@media (max-width: 980px) {
+  .about-media.glass {
+    order: 0;
+    justify-self: start;
+  }
+  .foot-top {
+    grid-template-columns: 1fr 1fr;
+  }
+  .foot-top > :first-child {
+    grid-column: auto;
+  }
+}
+@media (max-width: 720px) {
+  .hero {
+    min-height: calc(100svh - var(--demo-h));
+    padding: 92px 0 18px;
+  }
+  .hero-inner {
+    gap: 20px;
+  }
+  .hero-sign {
+    font-size: 23.6vw;
+  }
+  .cup {
+    width: clamp(120px, min(48vw, 23svh), 220px);
+    top: calc(39vw + 8px);
+    right: 22px;
+  }
+  .hero-panel {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 22px 20px;
+    border-radius: 26px;
+  }
+  .hero-lede {
+    margin-bottom: 18px;
+  }
+  .hero-facts {
+    gap: 6px;
+    font-size: 1rem;
+  }
+  .strip {
+    padding: 60px 0 56px;
+  }
+  .strip-card {
+    padding: 6px;
+  }
+  .dive {
+    padding-top: 126px;
+  }
+  .dive-grid {
+    gap: 40px;
+  }
+  .foot-bottom {
+    padding-bottom: 64px;
+  }
+}
+@media (max-width: 520px) {
+  .foot-top {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 420px) {
+  .demo-bar {
+    padding-inline: 8px;
+    font-size: 12px;
+  }
+  .hero-cta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .hero-cta .btn {
+    width: auto;
+    padding: 14px 10px;
+    font-size: 15px;
+    white-space: nowrap;
+  }
+}

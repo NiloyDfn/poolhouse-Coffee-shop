@@ -2,7 +2,7 @@ import { useMemo, useRef } from 'react'
 import gsap from 'gsap'
 import { useGSAP } from '@gsap/react'
 import { HOURS_ROWS, SITE } from '../data/site.js'
-import { getOpenStatus, melbourneNow } from '../lib/time.js'
+import { closureLabel, getOpenStatus, melbourneNow } from '../lib/time.js'
 import { Pin, Phone } from './ui/Icons.jsx'
 import { useReducedMotion } from '../lib/useMotion.js'
 import Atmos from './ui/Atmos.jsx'
@@ -18,7 +18,8 @@ export default function OpeningHours() {
   // Computed once per mount — the pill reflects the moment the page loaded.
   const { today, status } = useMemo(() => {
     const now = melbourneNow()
-    return { today: now.day, status: getOpenStatus(now) }
+    // No row is "today" while the cafe is on holiday.
+    return { today: closureLabel() ? null : now.day, status: getOpenStatus(now) }
   }, [])
 
   useGSAP(
@@ -67,11 +68,9 @@ export default function OpeningHours() {
       <Atmos />
       <div className="wrap">
         <div className="sec-head">
-          <p className="eyebrow">Opening hours</p>
-          <h2>Early doors, weekday hours.</h2>
+          <h2>Open early on weekdays</h2>
           <p>
-            We open at 7am Monday to Friday and close when the coffee runs out of takers. Weekends
-            are for the other things.
+            From 7am, Monday to Friday. We close at 3pm, or 2pm on a Friday, and take the weekend off.
           </p>
         </div>
 
@@ -111,13 +110,12 @@ export default function OpeningHours() {
           <aside className="hours-aside">
             <h3>Planning a visit?</h3>
             <p>
-              The room is small — around a dozen seats at the window and along the wall. If you are
-              coming with more than four people, mornings before 9am are your best bet, or call
-              ahead and we will do what we can.
+              Coming with a group, or need step-free access? There are stairs on the way in, so call
+              ahead and ask.
             </p>
             <p>
-              Closest train: Flagstaff and Melbourne Central are both a short walk. Trams run along
-              Elizabeth and La Trobe Streets.
+              The closest train stop is State Library Station, about 80 metres from the baths. Trams
+              run along Swanston Street.
             </p>
             <div className="cta-line">
               <a className="link-line" href={SITE.links.directions} target="_blank" rel="noopener">

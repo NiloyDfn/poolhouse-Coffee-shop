@@ -7,8 +7,8 @@ import { useReducedMotion } from '../lib/useMotion.js'
 import Atmos from './ui/Atmos.jsx'
 
 /**
- * Location: address, getting-here facts, and a photo card with the directions
- * link. The card image drifts on scroll.
+ * Location: address, getting-here facts, and a map card with the directions
+ * link.
  */
 export default function Location() {
   const rootRef = useRef(null)
@@ -51,15 +51,6 @@ export default function Location() {
         },
       )
 
-      gsap.fromTo(
-        '.map-card img',
-        { yPercent: -4 },
-        {
-          yPercent: 4,
-          ease: 'none',
-          scrollTrigger: { trigger: '.map-card', start: 'top bottom', end: 'bottom top', scrub: true },
-        },
-      )
     },
     { scope: rootRef, dependencies: [reduced] },
   )
@@ -70,8 +61,7 @@ export default function Location() {
       <div className="wrap">
         <div className="loc-grid">
           <div className="loc-copy">
-            <p className="eyebrow">Find us</p>
-            <h2>On Franklin Street, top end of the CBD.</h2>
+            <h2>Under the City Baths</h2>
             <p className="addr">
               {SITE.address.line1}
               <br />
@@ -79,7 +69,6 @@ export default function Location() {
               <br />
               {SITE.address.line3}
             </p>
-            <p className="addr-sub">{SITE.address.short}</p>
 
             <div className="loc-facts">
               {LOCATION_FACTS.map((fact) => (
@@ -95,7 +84,7 @@ export default function Location() {
 
             <a
               className="btn btn-primary"
-              style={{ background: 'var(--espresso)', color: 'var(--cream)' }}
+              style={{ background: 'var(--ink)', color: 'var(--milk)' }}
               href={SITE.links.directions}
               target="_blank"
               rel="noopener"
@@ -106,7 +95,11 @@ export default function Location() {
           </div>
 
           <div className="map-card">
-            <img src="images/interior.jpg" alt="Seating area inside Poolhouse Coffee" />
+            <iframe
+              src={SITE.links.map}
+              title="Map showing Poolhouse Coffee on Franklin Street, beside the Melbourne City Baths"
+              loading="lazy"
+            />
             <div className="map-body">
               <div className="map-pin" aria-hidden="true">
                 <Pin />

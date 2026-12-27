@@ -1,4 +1,5 @@
-// Pickup menu. Prices in AUD, GST inclusive.
+// Sample pickup menu. The items follow what the cafe shows on its Instagram;
+// the prices are placeholders until the cafe confirms them. AUD, GST inclusive.
 // `cat` drives the tab filter in the order flow.
 
 export const CATEGORIES = [
@@ -22,16 +23,16 @@ export const MENU = [
   { id: 'chai', cat: 'drinks', name: 'Chai Latte', price: 5.5, desc: 'House spice blend' },
   { id: 'icedlatte', cat: 'drinks', name: 'Iced Latte', price: 6.0, desc: 'Double shot over ice and milk' },
   { id: 'icedlong', cat: 'drinks', name: 'Iced Long Black', price: 5.5, desc: 'Double shot over ice and water' },
-  { id: 'oj', cat: 'drinks', name: 'Orange Juice', price: 6.0, desc: 'Freshly squeezed, 300ml' },
+  { id: 'matcha', cat: 'drinks', name: 'Matcha Latte', price: 6.0, desc: 'Layered over steamed milk' },
   { id: 'sparkling', cat: 'drinks', name: 'Sparkling Water', price: 4.0, desc: 'Chilled, 330ml' },
 
-  { id: 'croissant', cat: 'food', name: 'Butter Croissant', price: 5.5, desc: 'Baked daily, laminated in-house' },
-  { id: 'almond', cat: 'food', name: 'Almond Croissant', price: 6.5, desc: 'Frangipane and flaked almonds' },
+  { id: 'croissant', cat: 'food', name: 'Butter Croissant', price: 5.5, desc: 'Flaky and buttery' },
+  { id: 'doughnut', cat: 'food', name: 'Glazed Doughnut', price: 6.0, desc: 'Soft, with a thin glaze' },
   { id: 'toastie', cat: 'food', name: 'Ham & Cheese Toastie', price: 9.5, desc: 'Leg ham, gruyère, seeded sourdough' },
-  { id: 'reuben', cat: 'food', name: 'Reuben Toastie', price: 12.0, desc: 'Pastrami, sauerkraut, swiss, rye' },
-  { id: 'banana', cat: 'food', name: 'Banana Bread', price: 6.0, desc: 'Toasted, salted butter' },
-  { id: 'muffin', cat: 'food', name: 'Blueberry Muffin', price: 5.5, desc: 'Baked in-house each morning' },
-  { id: 'granola', cat: 'food', name: 'Granola Cup', price: 8.0, desc: 'Yoghurt, seasonal fruit, honey' },
+  { id: 'reuben', cat: 'food', name: 'Reuben Toastie', price: 12.0, desc: 'Pastrami, sauerkraut, pickles, cheese' },
+  { id: 'cookie', cat: 'food', name: 'Cookie Sandwich', price: 6.0, desc: 'Two chocolate cookies, creamy middle' },
+  { id: 'wrap', cat: 'food', name: 'Chicken Wrap', price: 11.0, desc: 'Warm, with crisp salad' },
+  { id: 'rolls', cat: 'food', name: 'Rice Paper Rolls', price: 9.0, desc: 'Fresh herbs, dipping sauce' },
 ]
 
 const BY_ID = new Map(MENU.map((item) => [item.id, item]))

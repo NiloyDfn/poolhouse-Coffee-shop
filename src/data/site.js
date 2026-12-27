@@ -1,15 +1,31 @@
 // Single source of truth for every business detail shown on the site.
-// Nothing here is invented — all values come from the cafe's listing.
+// Checked on 27 Dec 2026 against the cafe's Instagram, its Google listing and
+// the City of Melbourne's listing.
+
+/**
+ * While this is true the site says it is a concept, asks search engines not to
+ * list it, and marks every order as a test. Turn it off only once Poolhouse
+ * Coffee has agreed to use the site.
+ */
+export const DEMO = true
+
+/**
+ * Holiday closure, from the cafe's Instagram post in December 2026. The notice
+ * switches itself off on `reopens`.
+ */
+export const CLOSURE = { from: '2026-12-24', reopens: '2027-01-04' }
 
 export const SITE = {
   name: 'Poolhouse Coffee',
   shortName: 'Poolhouse',
   brandSub: 'Coffee · Melbourne',
-  rating: 4.3,
-  reviewCount: 9,
+  // Google rating. Refresh both numbers together.
+  rating: 4.7,
+  reviewCount: 307,
   category: 'Cafe',
   phone: '+61 3 9639 6809',
   phoneHref: 'tel:+61396396809',
+  email: 'poolhousecoffee@gmail.com',
   address: {
     line1: '6 Franklin Street',
     line2: 'Melbourne, Victoria 3000',
@@ -19,11 +35,12 @@ export const SITE = {
     city: 'Melbourne VIC 3000',
   },
   links: {
-    website: 'http://www.dukescoffee.com.au',
     instagram: 'https://www.instagram.com/poolhousecoffee/',
     facebook: 'https://www.facebook.com/poolhousecoffee/',
+    reviews: 'https://maps.google.com/maps?cid=13169650505111786015',
     directions:
-      'https://www.bing.com/maps/directions?ty=0&v=2&sV=1&rtp=%7Epos.-37.807167053222656_144.96327209472656__Poolhouse%2520Coffee_&cp=-37.807167%7E144.963272&lvl=16&style=r',
+      'https://www.google.com/maps/dir/?api=1&destination=Poolhouse+Coffee%2C+6+Franklin+St%2C+Melbourne+VIC+3000',
+    map: 'https://www.openstreetmap.org/export/embed.html?bbox=144.9598%2C-37.8092%2C144.9667%2C-37.8050&layer=mapnik&marker=-37.80717%2C144.96329',
   },
 }
 
@@ -51,44 +68,38 @@ export const HOURS_ROWS = [
 ]
 
 export const NAV_LINKS = [
+  { href: '#/gallery', label: 'Gallery' },
   { href: '#about', label: 'About' },
   { href: '#hours', label: 'Hours' },
   { href: '#visit', label: 'Visit' },
   { href: '#contact', label: 'Contact' },
 ]
 
+// Written from what the cafe shows on its Instagram.
 export const SERVICES = [
   {
-    num: '01',
-    title: 'Espresso & milk',
-    body: 'Espresso, long black, flat white, latte, cappuccino, piccolo and mocha — pulled on a dialled-in grinder with beans roasted for balance rather than brute strength.',
+    title: 'Espresso and milk',
+    body: 'Flat whites, lattes, cappuccinos, piccolos and long blacks, poured into the blue cups.',
   },
   {
-    num: '02',
-    title: 'Filter & single origin',
-    body: 'A rotating single origin on batch brew, plus pour-over on request. Ask what is open — the team will happily talk you through origin, process and what to expect in the cup.',
+    title: 'Matcha and chai',
+    body: 'Layered matcha, and chai with a pour of syrup, for days when it is not coffee you want.',
   },
   {
-    num: '03',
-    title: 'Counter food',
-    body: 'Pastries, toasties and a small rotating selection of sweet and savoury items made for eating at the window or taking back to the desk. Grab-and-go friendly.',
+    title: 'The Reuben',
+    body: 'Sauerkraut, pickles and melted cheese between two slices of toasted bread. Bring a napkin.',
   },
   {
-    num: '04',
-    title: 'Beans to take home',
-    body: 'Retail bags of our house blend and current single origin, ground to order for whatever you brew with at home.',
+    title: 'Rolls',
+    body: 'Rice paper rolls with a dipping sauce when you want something fresher for lunch.',
   },
   {
-    num: '05',
-    title: 'Catering & office runs',
-    body: 'Ordering for a meeting or a team? Call ahead on',
-    phoneLink: true,
-    bodyAfter: 'and we will have it boxed and ready.',
+    title: 'Something sweet',
+    body: 'Cookie sandwiches, doughnuts and pastries on the counter.',
   },
   {
-    num: '06',
-    title: 'Takeaway',
-    body: 'Everything on the menu travels. Bring your own cup if you like — it is the better option and we will never make it awkward.',
+    title: 'Beans for home',
+    body: 'The Poolhouse blend by the bag. The label says chocolate, hazelnut and full body.',
   },
 ]
 
@@ -96,22 +107,22 @@ export const LOCATION_FACTS = [
   {
     icon: 'pin',
     title: 'Getting here',
-    body: 'Between Elizabeth and Queen Streets, near the corner of Franklin and Queen. Look for the shopfront on the southern side.',
+    body: 'Look for the brick and cream Melbourne City Baths, where Franklin Street meets Swanston Street. The cafe is underneath.',
   },
   {
     icon: 'train',
     title: 'By train',
-    body: 'Flagstaff Station is a 6-minute walk. Melbourne Central is around 10 minutes via La Trobe Street.',
+    body: 'State Library Station is about 80 metres from the baths. A concourse links it to Melbourne Central.',
   },
   {
-    icon: 'clock',
-    title: 'Parking',
-    body: 'Street parking on Franklin is metered. The Queen Victoria Market car park is a short walk north.',
+    icon: 'tram',
+    title: 'By tram',
+    body: 'Trams along Swanston Street stop close by, at RMIT University.',
   },
   {
-    icon: 'check',
-    title: 'Good to know',
-    body: 'Small room, mostly counter seating. Wheelchair access is step-free from the Franklin Street entrance.',
+    icon: 'stairs',
+    title: 'Access',
+    body: 'Expect stairs on the way in. If you need step-free access, please call ahead.',
   },
 ]
 
@@ -126,19 +137,19 @@ export const CONTACT_CELLS = [
     external: false,
   },
   {
-    icon: 'globe',
-    label: 'Website',
-    value: 'dukescoffee.com.au',
-    meta: 'Our coffee, the people behind it, and the wider family',
-    arrow: 'Visit site',
-    href: SITE.links.website,
-    external: true,
+    icon: 'mail',
+    label: 'Email',
+    value: SITE.email,
+    meta: 'For anything that can wait until the rush is over',
+    arrow: 'Write to us',
+    href: `mailto:${SITE.email}`,
+    external: false,
   },
   {
     icon: 'instagram',
     label: 'Instagram',
     value: '@poolhousecoffee',
-    meta: 'Daily pours, new origins and the odd pastry',
+    meta: 'More than 3,500 people follow along',
     arrow: 'Follow along',
     href: SITE.links.instagram,
     external: true,

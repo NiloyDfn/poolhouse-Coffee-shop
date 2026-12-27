@@ -1,12 +1,12 @@
 import { useRef } from 'react'
 import gsap from 'gsap'
 import { useGSAP } from '@gsap/react'
-import { SITE } from '../data/site.js'
+import { DEMO, SITE } from '../data/site.js'
 import { Lock } from './ui/Icons.jsx'
 import { useReducedMotion } from '../lib/useMotion.js'
 
 /**
- * Footer: brand blurb, visit details, social links, and a staggered reveal.
+ * Footer: four boxes (the cafe, visit, hours, follow) and a staggered reveal.
  */
 export default function Footer() {
   const rootRef = useRef(null)
@@ -45,13 +45,12 @@ export default function Footer() {
               <span className="brand-mark" aria-hidden="true">
                 P
               </span>
-              <span className="brand-name" style={{ color: 'var(--cream)' }}>
+              <span className="brand-name" style={{ color: 'var(--milk)' }}>
                 {SITE.name}
               </span>
             </div>
             <p>
-              A small cafe on Franklin Street, Melbourne. Specialty coffee, a short menu, and weekday
-              mornings done properly.
+              Coffee under the Melbourne City Baths, weekdays from 7am.
             </p>
           </div>
 
@@ -75,12 +74,19 @@ export default function Footer() {
           </div>
 
           <div className="foot-col">
+            <h4>Hours</h4>
+            <ul>
+              <li>Mon to Thu, 7am to 3pm</li>
+              <li>Fri, 7am to 2pm</li>
+              <li>Weekends closed</li>
+            </ul>
+          </div>
+
+          <div className="foot-col">
             <h4>Follow</h4>
             <ul>
               <li>
-                <a href={SITE.links.website} target="_blank" rel="noopener">
-                  Website
-                </a>
+                <a href="#/gallery">Photo gallery</a>
               </li>
               <li>
                 <a href={SITE.links.instagram} target="_blank" rel="noopener">
@@ -98,9 +104,10 @@ export default function Footer() {
 
         <div className="foot-bottom">
           <span>
-            © {year} {SITE.name} · Melbourne, Victoria
+            {DEMO
+              ? `Concept by Niloy, not an official site. Photos belong to ${SITE.name} and load from its Instagram.`
+              : `© ${year} ${SITE.name}, Melbourne`}
           </span>
-          <span>Mon–Thu 7am–3pm · Fri 7am–2pm · Weekends closed</span>
           <a className="foot-staff" href="#/admin">
             <Lock />
             Staff login

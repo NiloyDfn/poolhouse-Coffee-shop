@@ -36,3 +36,23 @@ export function useScrolled(threshold = 40) {
 
   return scrolled
 }
+
+/** True from the moment the element first comes within `margin` of the screen. */
+export function useNear(ref, margin = '600px') {
+  const [near, setNear] = useState(false)
+
+  useEffect(() => {
+    const viewer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return
+        setNear(true)
+        viewer.disconnect()
+      },
+      { rootMargin: margin },
+    )
+    viewer.observe(ref.current)
+    return () => viewer.disconnect()
+  }, [ref, margin])
+
+  return near
+}

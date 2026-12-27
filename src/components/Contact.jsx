@@ -58,12 +58,8 @@ export default function Contact() {
       <Atmos />
       <div className="wrap">
         <div className="sec-head">
-          <p className="eyebrow">Get in touch</p>
-          <h2>Say hello, or just come in.</h2>
-          <p>
-            For catering, wholesale beans or anything else, the phone is fastest. Otherwise the links
-            below go straight to where we actually are.
-          </p>
+          <h2>Say hello</h2>
+          <p>The phone is fastest while the cafe is open. Email works any time.</p>
         </div>
 
         <div className="contact-grid">
@@ -88,11 +84,10 @@ export default function Contact() {
         <div className="rating-card">
           <div className="rating-score">{SITE.rating}</div>
           <div className="rating-meta">
-            <Stars dimLast label={`Rated ${SITE.rating} out of 5`} />
+            <Stars label={`Rated ${SITE.rating} out of 5`} />
             <p>
-              {SITE.rating} out of 5 · {SITE.reviewCount} reviews
+              {SITE.rating} out of 5 on Google, from {SITE.reviewCount} reviews
             </p>
-            <span className="tag">{SITE.category}</span>
           </div>
         </div>
       </div>

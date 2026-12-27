@@ -1,12 +1,12 @@
 import { useRef } from 'react'
 import gsap from 'gsap'
 import { useGSAP } from '@gsap/react'
-import { SERVICES, SITE } from '../data/site.js'
+import { SERVICES } from '../data/site.js'
 import { useReducedMotion } from '../lib/useMotion.js'
 import Atmos from './ui/Atmos.jsx'
 
 /**
- * "What we do" — six service cards on the dark band, with a staggered reveal
+ * "On the counter" — six cards on the dark band, with a staggered reveal
  * and a cursor-following 3D tilt on fine-pointer devices.
  */
 export default function Services() {
@@ -82,28 +82,18 @@ export default function Services() {
       <Atmos />
       <div className="wrap">
         <div className="sec-head" style={{ marginBottom: 0 }}>
-          <p className="eyebrow">What we do</p>
-          <h2>Short menu. Long on care.</h2>
+          <h2>On the counter</h2>
           <p>
-            Nothing on the list is there by accident. If it is not something we would happily drink
-            or eat ourselves, it does not make it onto the board.
+            Taken from what the cafe posts on Instagram. The full menu and prices go here once the
+            cafe has confirmed them.
           </p>
         </div>
 
         <div className="menu-grid" style={{ marginTop: 48 }}>
           {SERVICES.map((service) => (
-            <article className="menu-card" key={service.num}>
-              <span className="num">{service.num}</span>
+            <article className="menu-card" key={service.title}>
               <h3>{service.title}</h3>
-              <p>
-                {service.body}
-                {service.phoneLink && (
-                  <>
-                    {' '}
-                    <a href={SITE.phoneHref}>{SITE.phone}</a> {service.bodyAfter}
-                  </>
-                )}
-              </p>
+              <p>{service.body}</p>
             </article>
           ))}
         </div>

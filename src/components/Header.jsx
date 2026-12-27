@@ -2,7 +2,7 @@ import { useRef } from 'react'
 import gsap from 'gsap'
 import { useGSAP } from '@gsap/react'
 import { SITE, NAV_LINKS } from '../data/site.js'
-import { scrollToId } from '../lib/utils.js'
+import { followLink } from '../lib/router.js'
 import { useScrolled, useReducedMotion } from '../lib/useMotion.js'
 
 /**
@@ -27,7 +27,7 @@ export default function Header({ onOrder, onOpenMenu, menuOpen }) {
 
   const handleNav = (event, href) => {
     event.preventDefault()
-    scrollToId(href, { reduced })
+    followLink(href, { reduced })
   }
 
   return (

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { buildPickupSlots } from '../../lib/time.js'
 import { money } from '../../lib/utils.js'
+import { DEMO } from '../../data/site.js'
 
 /**
  * Step 2: name, phone, pickup time and notes, with inline validation.
@@ -100,7 +101,7 @@ export default function DetailsStep({
           <div className="submit-error-body">
             <strong>We could not place your order</strong>
             <p>{submitError.message}</p>
-            {submitError.code === 'rate_limited' && (
+            {!DEMO && submitError.code === 'rate_limited' && (
               <p className="submit-error-hint">
                 You can also call the cafe on{' '}
                 <a href="tel:+61396396809">+61 3 9639 6809</a>.
@@ -113,6 +114,12 @@ export default function DetailsStep({
             </button>
           )}
         </div>
+      )}
+
+      {DEMO && (
+        <p className="demo-note">
+          This is a test order. It goes to the demo dashboard, not to the cafe, so nothing will be made.
+        </p>
       )}
 
       <div className="checkout-grid">

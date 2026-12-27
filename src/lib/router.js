@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { scrollToId } from './utils.js'
 
 /**
  * Minimal route reader for a statically hosted SPA.
@@ -7,8 +8,9 @@ import { useEffect, useState } from 'react'
  * real path-based router would need server rewrites that static hosting does
  * not give us. Hash routes work everywhere:
  *
- *   #/admin   -> the staff order board
- *   anything  -> the public cafe site
+ *   #/admin    -> the staff order board
+ *   #/gallery  -> every photo and video
+ *   anything   -> the public cafe site
  *
  * A real `/admin` pathname is also honoured, so the same build works behind a
  * host that does rewrite unknown paths to index.html.
@@ -53,4 +55,15 @@ export function navigate(to) {
     return
   }
   window.location.hash = `#${to}`
+}
+
+/**
+ * Follow a site link. `#/gallery` changes page; `#visit` scrolls to a section,
+ * going back to the home page first when the section is not on this one (App
+ * finishes the scroll once the home page has rendered).
+ */
+export function followLink(href, { reduced = false } = {}) {
+  if (href.startsWith('#/')) navigate(href.slice(1))
+  else if (document.querySelector(href)) scrollToId(href, { reduced })
+  else window.location.hash = href
 }

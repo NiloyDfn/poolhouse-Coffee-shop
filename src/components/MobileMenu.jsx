@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { SITE, NAV_LINKS } from '../data/site.js'
-import { scrollToId } from '../lib/utils.js'
+import { followLink } from '../lib/router.js'
 import { useReducedMotion } from '../lib/useMotion.js'
 
 /**
@@ -28,7 +28,7 @@ export default function MobileMenu({ open, onClose, onOrder }) {
     event.preventDefault()
     onClose()
     // Let the panel start closing before scrolling.
-    setTimeout(() => scrollToId(href, { reduced }), 10)
+    setTimeout(() => followLink(href, { reduced }), 10)
   }
 
   return (

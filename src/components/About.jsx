@@ -3,21 +3,25 @@ import gsap from 'gsap'
 import { useGSAP } from '@gsap/react'
 import { SITE } from '../data/site.js'
 import { useReducedMotion } from '../lib/useMotion.js'
+import { ABOUT_POST } from '../data/gallery.js'
+import { useNear } from '../lib/useMotion.js'
+import InstagramPost from './InstagramPost.jsx'
 import Atmos from './ui/Atmos.jsx'
 
 const FIGURES = [
-  { value: 4.3, decimals: 1, suffix: '', label: 'Google rating' },
+  { value: SITE.rating, decimals: 1, suffix: '', label: 'On Google' },
+  { value: SITE.reviewCount, decimals: 0, suffix: '', label: 'Google reviews' },
   { value: 7, decimals: 0, suffix: 'am', label: 'Doors open' },
-  { value: 6, decimals: 0, suffix: '', label: 'Franklin Street' },
-  { value: 9, decimals: 0, suffix: '', label: 'Reviews & counting' },
+  { value: 80, decimals: 0, suffix: ' m', label: 'To State Library Station' },
 ]
 
 /**
- * About section: copy, stat counters that count up on scroll, and a two-image
- * composition with parallax on the main shot.
+ * About section: copy, stat counters that count up on scroll, and one of the
+ * cafe's own photos.
  */
 export default function About() {
   const rootRef = useRef(null)
+  const near = useNear(rootRef, '500px')
   const reduced = useReducedMotion()
 
   useGSAP(
@@ -78,24 +82,6 @@ export default function About() {
         })
       })
 
-      // Image parallax
-      gsap.fromTo(
-        '.about-media .shot-main',
-        { yPercent: -4 },
-        {
-          yPercent: 4,
-          ease: 'none',
-          scrollTrigger: { trigger: '.about-media', start: 'top bottom', end: 'bottom top', scrub: true },
-        },
-      )
-
-      gsap.from('.about-media .shot-inset', {
-        scale: 0.86,
-        opacity: 0,
-        duration: 0.9,
-        ease: 'power3.out',
-        scrollTrigger: { trigger: '.about-media', start: 'top 82%', once: true },
-      })
     },
     { scope: rootRef, dependencies: [reduced] },
   )
@@ -105,21 +91,17 @@ export default function About() {
       <Atmos />
       <div className="wrap about-grid">
         <div className="about-copy">
-          <p className="eyebrow">The cafe</p>
-          <p className="lead">
-            Poolhouse is the kind of place that earns a regular. Small room, honest coffee, and a
-            team that remembers how you take it.
-          </p>
-          <p style={{ marginTop: 22 }}>
-            We sit on Franklin Street, a short walk from the Queen Victoria Market and the top end of
-            the CBD — close enough to the offices, far enough from the rush. The focus is simple:
-            carefully sourced beans, dialled-in daily, and milk textured properly every time.
+          <h2 className="lead">
+            Under the Melbourne City Baths there is a marble counter, a stack of blue cups and a
+            light that glows like the deep end.
+          </h2>
+          <p>
+            Poolhouse Coffee sits below the pool, where Franklin Street meets Swanston Street. State
+            Library Station is about a minute away, and RMIT is just next door.
           </p>
           <p>
-            The menu stays deliberately short. Espresso and filter, the usual espresso-based drinks
-            done well, and a rotating single origin for anyone who wants to taste something
-            different. Pair it with something small from the counter and you have the version of a
-            morning that actually works.
+            Come by for a quick flat white before work or class, or take a seat by the plants and
+            stay for a toastie.
           </p>
 
           <div className="about-figures">
@@ -134,17 +116,8 @@ export default function About() {
           </div>
         </div>
 
-        <div className="about-media">
-          <img
-            className="shot-main"
-            src="images/latte.jpg"
-            alt="Milk being poured into a flat white to form latte art"
-          />
-          <img
-            className="shot-inset"
-            src="images/pastries.webp"
-            alt="Fresh pastries on the counter at Poolhouse Coffee"
-          />
+        <div className="about-media glass">
+          <InstagramPost post={ABOUT_POST} load={near} />
         </div>
       </div>
     </section>

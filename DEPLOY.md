@@ -53,5 +53,5 @@ Test: place an order on the live URL, then log in at `https://YOUR-SITE.vercel.a
 
 ## Liquid glass styling
 The iOS-style glass look lives in one file: `src/styles/liquid-glass.css`
-(imported last in `src/main.jsx`). To go back to the previous look, delete that
-import line. Colours, tokens and sizes are at the top of the file.
+(imported in `src/main.jsx`, just before `poolside.css`). Colours are at the top
+of `src/styles/global.css`.

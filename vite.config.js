@@ -1,10 +1,19 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import { DEMO } from './src/data/site.js'
+
+// While the site is a concept, keep it out of search results so nobody mistakes
+// it for the cafe's own.
+const hideDemoFromSearch = {
+  name: 'hide-demo-from-search',
+  transformIndexHtml: () =>
+    DEMO ? [{ tag: 'meta', attrs: { name: 'robots', content: 'noindex' }, injectTo: 'head' }] : [],
+}
 
 // base: './' keeps every asset reference relative, so the built bundle can be
 // served from any subdirectory (e.g. /sites/<id>/webpages/poolhouse-coffee-react/).
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), hideDemoFromSearch],
   base: './',
   build: {
     outDir: 'dist',
