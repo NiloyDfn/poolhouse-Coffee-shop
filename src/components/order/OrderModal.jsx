@@ -85,7 +85,8 @@ export default function OrderModal({ open, onClose, cart }) {
   useEffect(() => {
     if (!visible) return
     if (!reduced) {
-      gsap.from('.order-panel', { y: 26, opacity: 0, duration: 0.45, ease: 'power3.out' })
+      // The window itself slides in with CSS. Moving it here as well could leave it
+      // stuck partway on a slow phone.
       gsap.from('.order-head > div > *', {
         y: 10,
         opacity: 0,
